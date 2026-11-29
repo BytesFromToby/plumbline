@@ -1,7 +1,10 @@
 ---
 name: scaffold
 description: Bootstrap a greenfield project — git init, the full convention folder skeleton, and a CLAUDE.md contract. Lays structure only and makes no design decisions; the stack and commands are left as pending fields for architect to fill. Run once at the start.
-version: 1.0
+license: MIT
+compatibility: Claude Code, installed as the plumbline plugin. Uses git unless the project sets History mode to none.
+metadata:
+  version: "1.2"
 ---
 
 ## Contract terms — read first

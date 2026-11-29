@@ -5,7 +5,7 @@
 
 One line: *what this is and why it exists.* ← from the brief / project name; `architect` refines it if thin.
 
-Plumbline: v1.0
+Plumbline: v1.2
 
 ## Stack
 [pending — `architect` fills this when it writes the first spec; the stack is a consequence of *what* gets built]

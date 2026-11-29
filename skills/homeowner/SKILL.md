@@ -1,7 +1,10 @@
 ---
 name: homeowner
 description: Autonomous build orchestrator — takes a written brief to verified code without a human gate, sequencing scaffold, architect, foreman, builder, and inspector. Halts and surfaces when a spec has Open Questions, a builder gets stuck, or an inspection fails. The build-mode counterpart to walkthrough (maintain mode).
-version: 1.0
+license: MIT
+compatibility: Claude Code, installed as the plumbline plugin. Starts subagents, so it needs a host that can. Uses git unless the project sets History mode to none.
+metadata:
+  version: "1.2"
 ---
 
 ## Contract terms — read first

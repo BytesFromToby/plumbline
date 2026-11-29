@@ -1,7 +1,10 @@
 ---
 name: builder
 description: Executes the blueprint — writes the code, checks off steps, logs deviations, and stops if the blueprint contradicts the spec. Run after foreman; one slice at a time when driven by hand, flowing slice-to-slice under an orchestrator. Also runs in fix mode against an inspector failure report.
-version: 1.0
+license: MIT
+compatibility: Claude Code, installed as the plumbline plugin. Runs the project's own test command.
+metadata:
+  version: "1.2"
 ---
 
 ## Contract terms — read first

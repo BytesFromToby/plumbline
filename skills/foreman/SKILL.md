@@ -1,7 +1,10 @@
 ---
 name: foreman
 description: Reads the spec and produces the blueprint — a step-by-step execution plan for the builder, with a committed test planned for every automated Done-when item. Run after architect, before builder.
-version: 1.0
+license: MIT
+compatibility: Claude Code, installed as the plumbline plugin.
+metadata:
+  version: "1.2"
 ---
 
 ## Contract terms — read first

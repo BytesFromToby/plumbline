@@ -1,7 +1,10 @@
 ---
 name: walkthrough
 description: Autonomous maintenance walkthrough — baseline, spec drift (via surveyor), coverage, docs, and a prioritized recommendations list. Applies safe (Quick-Path) fixes; routes anything bigger to recommendations for review. The maintain-mode counterpart to homeowner (build mode).
-version: 1.0
+license: MIT
+compatibility: Claude Code, installed as the plumbline plugin. Starts subagents, so it needs a host that can. Commits nothing.
+metadata:
+  version: "1.2"
 ---
 
 ## Contract terms — read first

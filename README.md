@@ -120,7 +120,7 @@ Every token, status line, file path, and invariant the skills share lives in one
 
 At runtime no skill reads the whole thing. Each `TERMS.md` section is audience-tagged, and `tools/audit.py --write-terms` generates a per-skill **slice** holding only the sections that bind it — cutting the fixed per-spawn cost roughly in half while keeping the drift-guard.
 
-And it's checked. `tools/audit.py` verifies every skill and agent against the contract — frontmatter validity, slice load-lines, reference resolvability, skill-name resolution, and that every generated slice still matches `TERMS.md` — deterministically, on every push via CI. It's the framework's own "trust, but verify" turned on itself.
+And it's checked. `tools/audit.py` verifies every skill and agent against the contract — frontmatter validity, skill headers against the open [Agent Skills standard](https://agentskills.io/specification), one version stamp everywhere, slice load-lines, reference resolvability, skill-name resolution, and that every generated slice still matches `TERMS.md` — deterministically, on every push via CI. It's the framework's own "trust, but verify" turned on itself.
 
 *(Operational detail — the folder map, the `CLAUDE.md` fields, the Change rules, running the audit — lives in **[DIRECTIONS.md](DIRECTIONS.md)**.)*
 
@@ -128,7 +128,7 @@ And it's checked. `tools/audit.py` verifies every skill and agent against the co
 
 ## Version
 
-**v1.1** — adds brownfield `adopt` and reorganizes generated output under a single `Plumbline/` folder. Each skill carries a `version:` in its frontmatter, and every scaffolded project's `CLAUDE.md` records the version it was born under, so a project can tell when the skills have moved on without it.
+**v1.1** — adds brownfield `adopt` and reorganizes generated output under a single `Plumbline/` folder. Each skill carries its version under `metadata:` in its header, and every scaffolded project's `CLAUDE.md` records the version it was born under, so a project can tell when the skills have moved on without it. `audit.py` checks that every version stamp matches the plugin's.
 
 ## License
 

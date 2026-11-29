@@ -44,6 +44,13 @@ Stdlib-only Python; exit 0 = clean, 1 = findings. Checks only things with one ri
 4. **Skill-name resolution** — every `run/spawn **name**` invocation names a real skill.
 5. **Slice freshness** — every `terms/*.md` byte-matches what TERMS.md generates; missing,
    stale, and orphaned slices are findings.
+6. **Skill standard** — every SKILL.md header uses only the six
+   [Agent Skills](https://agentskills.io/specification) fields (`name`, `description`,
+   `license`, `compatibility`, `metadata`, `allowed-tools`), `name` is valid and matches its
+   folder, and the length limits hold. Plumbline also requires `license`, `compatibility`
+   and `metadata.version`. Agents keep the Claude Code subagent format and are not checked.
+7. **One version** — `plugin.json`, TERMS.md, the contract template's `Plumbline:` stamp and
+   every skill's `metadata.version` name the same suite version.
 
 Two modes: `python tools/audit.py` verifies (what CI runs — see
 `.github/workflows/audit.yml`); `python tools/audit.py --write-terms` regenerates the slices

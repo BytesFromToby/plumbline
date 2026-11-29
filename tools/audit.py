@@ -16,6 +16,12 @@ Checks:
   4. Skill names   -- every `run/spawn/call **name**` invocation names a real skill.
   5. Terms slices  -- every terms/<skill>.md matches what TERMS.md's audience
                      lines generate (stale/missing/orphaned slices are findings).
+  6. Skill standard -- every SKILL.md header uses only the six Agent Skills fields
+                     (agentskills.io/specification), with a valid `name` matching its
+                     folder and the spec's length limits; Plumbline also requires
+                     `license`, `compatibility` and `metadata.version`.
+  7. Version       -- plugin.json, TERMS.md, the contract template stamp and every
+                     skill's metadata.version name the same suite version.
 
 `python tools/audit.py --write-terms` regenerates the terms/ slices from
 TERMS.md, then runs the full audit. Run it after any TERMS.md edit and commit
@@ -36,7 +42,18 @@ PLUGIN_ROOT_REF = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/([^\s`)\"'\]]+)")
 SECTION_HEAD = re.compile(r"^## §(\d+)[^\n]*$", re.MULTILINE)
 AUDIENCE = re.compile(r"<!--\s*audience:\s*([a-z, -]+?)\s*-->")
 INVOCATION = re.compile(r"(?:run|spawn|invoke|calls?)\s+\*\*([a-z][a-z-]+)\*\*", re.IGNORECASE)
-FM_LINE = re.compile(r"^([A-Za-z_][\w-]*):\s+(.*)$")
+FM_LINE = re.compile(r"^([A-Za-z_][\w-]*):(?:\s+(.*))?$")  # value may be empty (`metadata:`)
+FM_NESTED = re.compile(r"^\s+([A-Za-z_][\w-]*):\s+(.*)$")
+
+# Agent Skills standard (https://agentskills.io/specification): the six fields a
+# SKILL.md header may carry, and the limits it sets. Agents (agents/*.md) use the
+# Claude Code subagent format instead and are not checked against this.
+SKILL_FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+SKILL_NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+# Plumbline's own rule on top of the standard: every skill declares these.
+PLUMBLINE_REQUIRED = ("license", "compatibility")
+PLUGIN_JSON = ROOT / ".claude-plugin" / "plugin.json"
+CONTRACT_TEMPLATE = ROOT / "skills" / "scaffold" / "contract-template.md"
 
 findings = []  # (check, path, line, message)
 
@@ -70,7 +87,7 @@ def check_frontmatter(path, text):
         m = FM_LINE.match(raw)
         if not m:
             continue
-        key, value = m.group(1), m.group(2).strip()
+        key, value = m.group(1), (m.group(2) or "").strip()
         keys.add(key)
         quoted = len(value) >= 2 and value[0] in "\"'" and value[-1] == value[0]
         if not quoted and re.search(r":\s", value):
@@ -84,6 +101,88 @@ def check_frontmatter(path, text):
     for required in ("name", "description"):
         if required not in keys:
             add("frontmatter", path, start, f"frontmatter missing `{required}`")
+
+
+def unquote(value):
+    if len(value) >= 2 and value[0] in "\"'" and value[-1] == value[0]:
+        return value[1:-1]
+    return value
+
+
+def skill_header(text):
+    """Return (top-level {key: (value, line)}, metadata {key: value}, start) for a SKILL.md."""
+    lines, start = frontmatter_block(text)
+    top, meta = {}, {}
+    if lines is None:
+        return None, None, 0
+    in_meta = False
+    for i, raw in enumerate(lines):
+        m = FM_LINE.match(raw)
+        if m:
+            key = m.group(1)
+            top[key] = (unquote((m.group(2) or "").strip()), start + i)
+            in_meta = key == "metadata" and not (m.group(2) or "").strip()
+            continue
+        n = FM_NESTED.match(raw)
+        if n and in_meta:
+            meta[n.group(1)] = unquote(n.group(2).strip())
+    return top, meta, start
+
+
+def check_skill_standard(path, text):
+    """SKILL.md headers follow the Agent Skills standard (plus Plumbline's required fields)."""
+    top, meta, start = skill_header(text)
+    if top is None:
+        return  # check_frontmatter already reported it
+    for key, (_value, line) in top.items():
+        if key not in SKILL_FIELDS:
+            add("skill-standard", path, line,
+                f"`{key}:` is not an Agent Skills header field "
+                f"(allowed: {', '.join(sorted(SKILL_FIELDS))}); put extra data under `metadata:`")
+    name = top.get("name", ("", start))[0]
+    if name and (not SKILL_NAME.match(name) or len(name) > 64):
+        add("skill-standard", path, top["name"][1],
+            "`name` must be 1-64 lowercase letters, digits and single hyphens")
+    if name and name != path.parent.name:
+        add("skill-standard", path, top["name"][1],
+            f"`name: {name}` does not match its folder `{path.parent.name}`")
+    desc, line = top.get("description", ("", start))
+    if len(desc) > 1024:
+        add("skill-standard", path, line, f"`description` is {len(desc)} characters (max 1,024)")
+    comp, line = top.get("compatibility", ("", start))
+    if len(comp) > 500:
+        add("skill-standard", path, line, f"`compatibility` is {len(comp)} characters (max 500)")
+    for required in PLUMBLINE_REQUIRED:
+        if not top.get(required, ("", 0))[0]:
+            add("skill-standard", path, start, f"Plumbline skills declare `{required}:` -- missing or empty")
+    if not meta.get("version"):
+        add("skill-standard", path, start, "Plumbline skills declare `metadata:` / `version:` -- missing")
+    return meta.get("version")
+
+
+def check_versions(skill_versions):
+    """One suite version everywhere: plugin.json, TERMS.md, the contract stamp, every skill."""
+    try:
+        import json
+        full = json.loads(PLUGIN_JSON.read_text(encoding="utf-8"))["version"]
+    except (OSError, ValueError, KeyError):
+        add("version", PLUGIN_JSON, 1, "plugin.json has no readable `version`")
+        return
+    suite = ".".join(full.split(".")[:2])  # 1.2.0 -> 1.2
+    for path, pattern, label in (
+        (TERMS_MD, r"^\*\*Version:\*\* v(\d+\.\d+)", "TERMS.md **Version:**"),
+        (CONTRACT_TEMPLATE, r"^Plumbline: v(\d+\.\d+)", "contract template `Plumbline:` stamp"),
+    ):
+        text = path.read_text(encoding="utf-8") if path.exists() else ""
+        m = re.search(pattern, text, re.MULTILINE)
+        if not m:
+            add("version", path, 1, f"{label} not found")
+        elif m.group(1) != suite:
+            add("version", path, line_of(text, m.start()),
+                f"{label} is v{m.group(1)}; plugin.json says {full} (suite v{suite})")
+    for path, version in skill_versions:
+        if version and version != suite:
+            add("version", path, 1, f"metadata.version is {version}; suite is {suite} (plugin.json {full})")
 
 
 def check_load_line(path, text):
@@ -200,9 +299,11 @@ def main():
 
     check_terms_slices(skill_names, write=write_terms)
 
+    skill_versions = []
     for path in skills:
         text = path.read_text(encoding="utf-8")
         check_frontmatter(path, text)
+        skill_versions.append((path, check_skill_standard(path, text)))
         check_load_line(path, text)
         check_resolvable(path, text)
         check_invocations(path, text, skill_names)
@@ -212,6 +313,8 @@ def main():
         check_frontmatter(path, text)
         check_resolvable(path, text)
         check_invocations(path, text, skill_names)
+
+    check_versions(skill_versions)
 
     print(f"Plumbline contract audit -- {ROOT}")
     print(f"Skills: {len(skills)} | Agents: {len(agents)}"

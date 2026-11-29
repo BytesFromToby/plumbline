@@ -1,6 +1,6 @@
 # Plumbline TERMS — the cross-skill contract
 
-**Version:** v1.0 (tracks the skill suite version)
+**Version:** v1.2 (tracks the skill suite version)
 
 Single source of truth for every term, token, and status string shared by more than one
 Plumbline skill. One skill **produces** a token; one or more others **consume** it. When
