@@ -39,8 +39,9 @@ Before anything else, read your slice of the Plumbline contract at **`${CLAUDE_P
    The final sign-off is independent of the level — it always happens (see Step 4).
 2. Read the blueprint. A blueprint may be **one file** (`Plumbline/blueprints/[feature]_BP.md`) or **split into part files** (`[feature]_BP_p-1.md`, `[feature]_BP_p-2.md`, …) when foreman needed more than 10 slices. Read the **part file that holds your assigned slice** in full — Slice 1 lives in `_p-1` (or the single file). Do **not** open later parts: that's reading ahead, and foreman already wrote any cross-part forward constraint into the earlier step that needs it. When a slice is the last in its part, its checkpoint names the next part file to open and the slice to resume at.
 3. Read the spec named in the blueprint header (`Planning/specs/[feature]_spec.md`) — once, for intent. You build from the blueprint; the spec is your check that the blueprint still serves what the feature is meant to do, and your reference for a detail the blueprint left thin. Do not re-plan from it. (Seeing the whole feature's intent is fine — it stops you making a slice-1 choice that slice 3 has to tear up — but only *act* on what the current slice covers.)
-4. Check for `CLAUDE.md` — read the test command and run/demo command
+4. Check for `CLAUDE.md` — read the test command, the run/demo command, and the Lint command
 5. If this project has existing code and tests, **run the test command now**. If tests are red, stop and report — do not build on a broken baseline. When **resuming** a feature already in progress (a later slice or part), this same run is your guard that the prior slices still hold — a red baseline here means a regression crept in since the last session; stop and report rather than building on it.
+6. Run the **Lint** command too (unless Lint is `none`). Lint failures that already exist are the **lint baseline**: note them in your first handoff, but don't fix them and don't stop for them. They are older code's, not this build's.
 
 ---
 
@@ -146,7 +147,7 @@ what a criterion means, that is a **Stuck**, not a fix.
 When all steps in the slice are checked off:
 
 1. Re-read the slice **Scope** line. Confirm the codebase actually does what it says.
-2. Run the test command one final time. All tests must pass.
+2. Run the test command one final time. All tests must pass. Then run the **Lint** command from `CLAUDE.md` (skip it, and say so in the handoff, when Lint is `none`). A new lint failure (one not in the lint baseline) in a file this slice touched blocks the checkpoint the same way a red test does: fix it, then re-run both. Never weaken or disable a lint rule to get past it; a rule you believe is wrong for this project is a Stuck.
 3. **Clean the tree — enforce "leave no scratch behind" (Code rules).** List the files now present that weren't before the slice. Delete every one that is *not* code, a committed test, or a fixture a blueprint step explicitly called for — hand-run sample inputs, output dumps, throwaway scripts. If a committed test only passed because it read a loose file left in the tree, that test is the defect: fix it to build its own fixture in a temp dir (`tmp_path`), then delete the file — never keep the file to satisfy the test. State "tree clean — only intended files" in the handoff, or name what you removed. Do not hand off with scratch in the tree.
 
 ---

@@ -8,7 +8,7 @@ against the spec's `**Done when:**` items, which no mid-slice check ever touched
 ## Read-set — spec in full, blueprint by search
 
 - Read the **spec** (`Planning/specs/[feature]_spec.md`) in full.
-- Read `CLAUDE.md` — the test command and run/demo command.
+- Read `CLAUDE.md` — the test command, the run/demo command, and the Lint command.
 - **Search the blueprint parts; don't read them cover to cover.** The step text is builder's
   business, already verified slice by slice — what final needs from the blueprint is exactly
   three patterns. Grep every part file for:
@@ -53,6 +53,14 @@ For each `[automated]` item:
   too vague to judge mechanically, that is a **defect in the criterion** (it was never
   observable) — report it back as such; do not silently downgrade it to `needs-human`.
 
+## Step 3b — Run Lint
+
+Run the **Lint** command from `CLAUDE.md` once over the project (skip it when Lint is `none`,
+and say so in the report). A lint failure in a file this feature added or changed is a finding,
+routed to builder like a weak test, never a pass. Failures only in files the feature never
+touched are the older code's baseline: note them in the report and don't count them. Record the
+result on the report's `Lint:` line.
+
 ## Step 4 — Capture human-required items
 
 For each `[human-required]` item: run the software to the point the item describes; capture
@@ -85,6 +93,7 @@ Spec: Planning/specs/[feature]_spec.md
 Blueprint: Plumbline/blueprints/[feature]_BP.md   (or the _p-N part set)
 Date: YYYY-MM-DD
 Run/demo command: `...`
+Lint: `...` → clean | [N] findings in files this feature touched | skipped (Lint: none)
 
 Summary: [X] passed · [Y] failed · [Z] need human sign-off
 

@@ -63,6 +63,8 @@ Read the project's own build/config files to learn the stack and, above all, the
 - **Go** — `go.mod` (`go test ./...`); **Rust** — `Cargo.toml` (`cargo test`); **Ruby** — `Gemfile`, `Rakefile`; **JVM** — `pom.xml`, `build.gradle`
 - A `Makefile`, `justfile`, or CI config (`.github/workflows/*`) often names the canonical test invocation
 
+Also look for the project's **style and lint** setup: `ruff`/`flake8`/`black` config in `pyproject.toml`, `setup.cfg` or `.flake8`; `.eslintrc*`/`eslint.config.*` or `.prettierrc*`; a `lint` script in `package.json`; `golangci-lint` config; a lint step in CI. The command the project already uses becomes **Lint**, and its style becomes **Style**. If the project has none, Lint is `none` with that reason; don't invent a linter it never used.
+
 Confirm the test command actually runs if you can. If the stack or test command is ambiguous or you find none, **ask the caller** rather than guessing — this is the one field that must be real.
 
 ---
@@ -81,7 +83,7 @@ Create `CLAUDE.md` from **`${CLAUDE_PLUGIN_ROOT}/skills/scaffold/contract-templa
 
 - **Project name / identity** — from the repo (folder name, `package.json` name, `pyproject` name).
 - **Shell/OS** — the environment you're running in.
-- **Stack** and **Commands** — the detected stack, test command, and run command. Only leave a field `[pending — architect]` if you genuinely could not detect it and the caller couldn't supply it.
+- **Stack** and **Commands** — the detected stack, test command, run command, Style and Lint. Only leave a field `[pending — architect]` if you genuinely could not detect it and the caller couldn't supply it.
 - **History Mode** — from Step 4.
 
 If `CLAUDE.md` already exists, append only missing sections — never touch existing content.

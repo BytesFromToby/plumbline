@@ -120,10 +120,10 @@ Orchestrators route on the **exact** string. A rename here silently mis-routes a
 |---|---|
 | **Inspection level** | Set by the caller; governs only where builder *stops for inspection* mid-build. Values: `full` (stop after every slice) · `flagged` (stop only at `[inspect]` slices — **the default**) · `none` (no mid-build stops). The **final sign-off always runs**, whatever the level. |
 | **`[inspect]` trigger** | A slice is flagged `[inspect]` when it touches one of: **schema · auth/security · destructive operation · cross-module seam.** (Canonical wording — use this list verbatim.) |
-| **Builder checkpoint** | End of an unflagged slice: tests green → continue. |
+| **Builder checkpoint** | End of an unflagged slice: tests green and no new lint failure (§10 `Lint`) → continue. |
 | **Inspection due** | End of an `[inspect]` slice under `full`/`flagged`: inspector runs before code stacks on it. |
 | **Deferred inspection** | An `[inspect]` slice a `none` run skipped mid-build; the final inspector sweep inspects it. **No `[inspect]` slice ships uninspected.** |
-| **Final sign-off** | The terminal inspection of the whole feature against the spec's `**Done when:**` items. Always independent, always runs. |
+| **Final sign-off** | The terminal inspection of the whole feature against the spec's `**Done when:**` items, plus one Lint run (§10). Always independent, always runs. |
 | **Fix mode / fix loop** | A `FAIL` routes to builder **fix mode** (the failure items become the step list; builder returns `FIXES_COMPLETE` or `STUCK`). The orchestrator re-inspects with a **fresh** inspector and bounds the retry (homeowner: **3 fix⇄inspect rounds per slice**, tunable); exceed → halt. |
 
 ---
@@ -177,8 +177,9 @@ Every skill must agree byte-for-byte. `[feature]` is the feature's lowercase slu
 
 | Term | Definition |
 |---|---|
-| `CLAUDE.md` | The per-project contract scaffold writes and every skill reads: identity, stack, commands, change rules, folder map, Plumbline version stamp. |
+| `CLAUDE.md` | The per-project contract scaffold writes and every skill reads: identity, stack, commands (Test, Run/demo, Style, Lint), change rules, folder map, Plumbline version stamp. |
 | `[pending — architect]` | Placeholder scaffold leaves in `CLAUDE.md` for **Stack** and **Commands**. **architect** fills them when it writes the first spec — the one time architect writes to the contract. walkthrough must route an unfilled placeholder to Recommendations, **never fill it**. |
+| `Style` / `Lint` | Two `CLAUDE.md` **Commands** lines. `Style:` names the project's style (the stack's standard, e.g. PEP 8); Plumbline carries no style rules of its own. `Lint:` is the command that checks it (e.g. `ruff check .`), or `none` with a reason. **architect** fills both on a fresh scaffold; **adopt** detects them from the project's existing config. **builder** runs Lint at the start (failures already there are the *lint baseline*) and at every slice checkpoint, where a new failure in a file the slice touched blocks like a red test. **inspector** runs it once at final sign-off; a failure in a file the feature touched is a finding. **walkthrough** runs it in its baseline. |
 | `UI evidence tool` | A `CLAUDE.md` **Commands** line — `- UI evidence tool: <tool>` (e.g. `playwright (python)`) — that **architect** adds when the spec calls for a browser UI and **inspector** reads to choose its capture engine. Match the key exactly: inspector greps the literal `UI evidence tool` (no hyphen). |
 | `History` mode | A `CLAUDE.md` field — `git` (**default**) or `none`. `git`: scaffold inits git, every change ends in a commit, history is the git log. `none`: no git; history is the dated artifact trail (`Plumbline/` — decisions, reports, and blueprint stamps) — a full audit trail, no per-file diffs, no manual changelog. scaffold sets it; the Change-rules terminal step and homeowner's closing file-list both branch on it. |
 | **Quick Path / Full Path** | The change-rules in `CLAUDE.md`. Quick Path: no files added/removed/renamed (new *test* files excepted), no schema/core-logic change → edit, test, commit. Full Path: everything else → spec, code, test, inspect, decision doc, commit. |

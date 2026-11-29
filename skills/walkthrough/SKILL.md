@@ -23,7 +23,7 @@ Run `/walkthrough` and walk away. It ends with safe fixes applied and a prioriti
 
 Before starting, identify:
 1. **Project root** — the folder being walked
-2. **Test command** and **run/demo command** — from the project's CLAUDE.md
+2. **Test command**, **run/demo command** and **Lint command** — from the project's CLAUDE.md
 3. **Specs folder** — `Planning/specs/` (the convention; fall back to `docs/specs/` if that's what the project uses)
 4. **Output folder** — `Plumbline/walkthrough/` in the project root (create it if missing). Both this run's files land here, dated.
 
@@ -43,7 +43,7 @@ Before starting, identify:
 
 ### Phase 1 — Baseline
 1. Run any health scripts the project has (check `tools/` if it exists).
-2. Run the test command. Log pass/fail.
+2. Run the test command. Log pass/fail. Then run the **Lint** command from CLAUDE.md, unless it is `none`, and log its result. A lint fix is a Quick-Path change only when it leaves behavior unchanged (formatting, an unused import); anything else goes to Recommendations. An unfilled `Style:` or `Lint:` placeholder goes to Recommendations, never filled by you.
 3. If specs carry "Done when" items, run **inspector** to learn what is actually *proven*, not just what compiles. **Spawn it as a separate subagent** — inspector's value depends on fresh eyes, and running it inline in this session defeats that. Log the result it reports back. If inspector returns **`BLOCKED`** (the run/demo command won't launch — nothing can be verified), log that as "no runtime baseline" and carry it to Recommendations as a HIGH item; do not treat a `BLOCKED` as a proof result, and don't try to fix the launch yourself if it's Full-Path.
 4. Record all of this as the baseline in WalkthroughLog.
 

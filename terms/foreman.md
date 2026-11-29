@@ -120,10 +120,10 @@ Orchestrators route on the **exact** string. A rename here silently mis-routes a
 |---|---|
 | **Inspection level** | Set by the caller; governs only where builder *stops for inspection* mid-build. Values: `full` (stop after every slice) · `flagged` (stop only at `[inspect]` slices — **the default**) · `none` (no mid-build stops). The **final sign-off always runs**, whatever the level. |
 | **`[inspect]` trigger** | A slice is flagged `[inspect]` when it touches one of: **schema · auth/security · destructive operation · cross-module seam.** (Canonical wording — use this list verbatim.) |
-| **Builder checkpoint** | End of an unflagged slice: tests green → continue. |
+| **Builder checkpoint** | End of an unflagged slice: tests green and no new lint failure (§10 `Lint`) → continue. |
 | **Inspection due** | End of an `[inspect]` slice under `full`/`flagged`: inspector runs before code stacks on it. |
 | **Deferred inspection** | An `[inspect]` slice a `none` run skipped mid-build; the final inspector sweep inspects it. **No `[inspect]` slice ships uninspected.** |
-| **Final sign-off** | The terminal inspection of the whole feature against the spec's `**Done when:**` items. Always independent, always runs. |
+| **Final sign-off** | The terminal inspection of the whole feature against the spec's `**Done when:**` items, plus one Lint run (§10). Always independent, always runs. |
 | **Fix mode / fix loop** | A `FAIL` routes to builder **fix mode** (the failure items become the step list; builder returns `FIXES_COMPLETE` or `STUCK`). The orchestrator re-inspects with a **fresh** inspector and bounds the retry (homeowner: **3 fix⇄inspect rounds per slice**, tunable); exceed → halt. |
 
 ---

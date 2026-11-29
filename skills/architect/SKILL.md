@@ -181,6 +181,8 @@ Replace **only** the placeholders (never touch the rest of scaffold's structure)
 - **Stack** — the language/framework the spec implies.
 - **Test command** — how this project's tests run.
 - **Run/demo command** — how to launch it so behaviour is visible. **Must be real** — inspector depends on it.
+- **Style** — the stack's standard style guide (e.g. PEP 8 for Python, the language's own formatter conventions). Plumbline carries no style rules of its own; the project names its style here.
+- **Lint** — the command that checks that style, from the stack's usual tooling (e.g. `ruff check .`, `npx eslint .`, `gofmt -l .`). A brief that rules out extra tools (e.g. "standard library only") makes it `none` with that reason, e.g. `none (stdlib only, no linter installed)`. builder and inspector run whatever is here, so it must be real or `none`.
 - **UI evidence tool** — only if the spec calls for a browser UI, add the Commands line `- UI evidence tool: playwright (python)`. inspector greps the literal `UI evidence tool` key — keep it exact.
 
 Where the stack or how-to-run isn't settled:

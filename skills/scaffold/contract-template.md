@@ -10,6 +10,8 @@ Plumbline: v1.2
 ## Commands
 - Test: `[pending — architect]`
 - Run/demo: `[pending — architect; must be real, inspector depends on it]`
+- Style: `[pending — architect]` (the language's standard style, e.g. PEP 8)
+- Lint: `[pending — architect]` (the command that checks it, e.g. `ruff check .`, or `none` with a reason)
 - Shell/OS: `[scaffold fills — e.g. PowerShell on Windows]` — write all Test and Run commands in this dialect
 
 ## History

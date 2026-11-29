@@ -99,6 +99,7 @@ Whatever the level, **the final sign-off is always inspected**, and no `[inspect
 
 - **Identity**: one line on what the project is.
 - **Stack + Commands**: the test command and run/demo command (must be *real*; `inspector` depends on it), plus a `UI evidence tool` line for web stacks. On a fresh `scaffold` these are `[pending — architect]` until `architect` fills them with the first spec; `adopt` fills them from the existing project up front.
+- **Style + Lint**: the project's style (the stack's standard, e.g. PEP 8) and the command that checks it (e.g. `ruff check .`, or `none` with a reason). Plumbline has no style rules of its own: the project names its style and a tool enforces it. builder runs Lint at every slice checkpoint and inspector runs it at final sign-off.
 - **History**: `git` (default) or `none`.
 - **Where things live**: the folder map.
 - **Change rules**: the Quick Path / Full Path (below).
