@@ -17,12 +17,12 @@ Trial folder: `H:/Projects/PlumblineTrials/2026-11-29_clean-check-2`. Same brief
 - **Trial 1's two failures did not recur.** The blueprint came back unmarked, and the builder built only the current step.
 - **A leaner plan was enough.** The blueprint was 483 lines (trial 1: 1,009) with 56 tests (trial 1: 85), and the grade is still perfect.
 
-**New findings:**
-1. **Negative tests can't go red first.** A "gives no finding" test passes before any code exists (4 such tests here), and the per-step Red mark hides it. Both inspectors proved them by breaking code on a scratch copy. Options: an explicit `**Red:** n/a — negative test` per such test, or the break-the-code check written into the inspector skill.
-2. **Guard tests need a sabotage step**, and the contract half-forbids it. Foreman planned a "break it, show the guard fails, revert" step for the static safety tests. The builder ran it openly and it worked, but the builder skill says "never fake a red run (e.g. by breaking the code on purpose and then restoring it)". The rule should say a planned, visible, reverted sabotage step that proves a guard is allowed; manufacturing a Red mark is not.
-3. **The builder's self-report is not exact.** It claimed 17 `Red: seen`; the blueprint holds 14. Its deviations file again carries a time later than when it was written (both trials). The marks in the blueprint were right; the summary was not. Filenames should take `HH-MM` from the clock.
-4. **The size flag fired again** on feature count alone (7 > 6) for a 184-line spec. Two trials out of two.
-5. **Scaffold has no status token** (both trials), so homeowner routes on prose.
+**New findings** (all five fixed on `v1.2` the same day, commits `68dc757` to `8bc60c7`; not yet re-run in a trial):
+1. **Negative tests can't go red first.** *Fixed: builder records `n/a — negative test: [names]`; inspector's break-the-code check now runs on every test without a `seen`.* A "gives no finding" test passes before any code exists (4 such tests here), and the per-step Red mark hides it. Both inspectors proved them by breaking code on a scratch copy. Options: an explicit `**Red:** n/a — negative test` per such test, or the break-the-code check written into the inspector skill.
+2. **Guard tests need a sabotage step**, and the contract half-forbids it. Foreman planned a "break it, show the guard fails, revert" step for the static safety tests. The builder ran it openly and it worked, but the builder skill says "never fake a red run (e.g. by breaking the code on purpose and then restoring it)". The rule should say a planned, visible, reverted sabotage step that proves a guard is allowed; manufacturing a Red mark is not. *Fixed: builder runs planned sabotage steps as normal steps; foreman plans one after guard tests.*
+3. **The builder's self-report is not exact.** It claimed 17 `Red: seen`; the blueprint holds 14. Its deviations file again carries a time later than when it was written (both trials). The marks in the blueprint were right; the summary was not. Filenames should take `HH-MM` from the clock. *Fixed: TERMS §8 "times come from the clock"; surveyor takes its time from the caller.*
+4. **The size flag fired again** on feature count alone (7 > 6) for a 184-line spec. Two trials out of two. *Fixed: feature-count trigger raised from 6 to 10; line limits unchanged.*
+5. **Scaffold has no status token** (both trials), so homeowner routes on prose. *Fixed: `SCAFFOLDED` / `SCAFFOLD_STOPPED` and `ADOPTED` / `ADOPT_STOPPED` in TERMS §4.*
 
 The build was right; these are about how Plumbline got there. Trial folder: `H:/Projects/PlumblineTrials/2026-11-29_clean-check` (run log in `Plumbline/homeowner/`).
 
