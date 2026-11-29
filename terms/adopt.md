@@ -27,6 +27,39 @@ keeps them identical.
 
 ---
 
+## §4 — Status lines (the routing vocabulary)
+<!-- audience: scaffold, adopt, architect, foreman, builder, inspector, homeowner, walkthrough -->
+
+Producer: each skill (last line of its report) · Consumers: **homeowner, walkthrough, the human caller**
+
+Orchestrators route on the **exact** string. A rename here silently mis-routes a run.
+
+| Skill | Status line | Routes to |
+|---|---|---|
+| scaffold | `SCAFFOLDED` | proceed (architect) |
+| scaffold | `SCAFFOLD_STOPPED: <reason>` | **halt** — it found existing code or a full skeleton, or could not load its contract |
+| adopt | `ADOPTED` | proceed (architect in adapt mode) |
+| adopt | `ADOPT_STOPPED: <reason>` | **halt** — it needs the caller (no real test command found, git choice, contract not loaded) |
+| architect | `READY` | proceed (foreman) |
+| architect | `READY · ASSUMPTIONS: N` | proceed; assumptions non-blocking, surfaced to human |
+| architect | `OPEN_QUESTIONS: N` | **halt** — architect's only blocking status |
+| architect | `+ SIZE_FLAGGED` | append to any status above; never blocks |
+| foreman | `BLUEPRINT_READY` | proceed (builder) |
+| foreman | `BLUEPRINT_BLOCKED: <reason>` | **halt** |
+| builder | `SLICE_DONE: N` | continue to next slice (no inspection due; orchestrator-internal) |
+| builder | `SLICE_DONE_INSPECT: N` | run inspector on slice N before continuing |
+| builder | `BUILD_COMPLETE` | proceed to final sign-off |
+| builder | `STUCK: [where/why]` | **halt** — codebase left in a known state |
+| builder | `FIXES_COMPLETE` | re-inspect (fix mode only) |
+| inspector | `PASS` | mid-slice clear → continue |
+| inspector | `PASS · needs-human: Z` | final clear; Z human-required items owed (not a halt) |
+| inspector | `FAIL: N` | → builder fix mode |
+| inspector | `BLOCKED: [reason]` | **halt** — a precondition is missing; **never** route to fix mode |
+
+`FAIL` vs `BLOCKED` must never be confused: `FAIL` has findings to repair (→ fix mode); `BLOCKED` has nothing to fix (→ halt for a human).
+
+---
+
 ## §8 — Paths & naming
 <!-- audience: scaffold, adopt, architect, foreman, builder, inspector, surveyor, homeowner, walkthrough -->
 

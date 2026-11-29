@@ -64,8 +64,8 @@ command") is now architect's to raise as an **Open Question** in Phase 2, caught
 
 | Scaffold result | Homeowner does |
 |-----------------|----------------|
-| Skeleton + git + contract created | Proceed to **Phase 2**. |
-| Scaffold stops (it found substantial existing code) | **Halt.** Your greenfield check and scaffold disagree about the root — surface it rather than scaffolding over something. (Shouldn't occur: you already classified the root above.) |
+| `SCAFFOLDED` | Proceed to **Phase 2**. |
+| `SCAFFOLD_STOPPED: <reason>` (e.g. it found substantial existing code) | **Halt.** Your greenfield check and scaffold disagree about the root — surface it rather than scaffolding over something. (Shouldn't occur: you already classified the root above.) |
 
 Then append the Phase 1 block to the run log.
 

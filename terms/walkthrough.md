@@ -45,7 +45,7 @@ These are the **only** writes inspector and builder make to the blueprint's stru
 ---
 
 ## §4 — Status lines (the routing vocabulary)
-<!-- audience: architect, foreman, builder, inspector, homeowner, walkthrough -->
+<!-- audience: scaffold, adopt, architect, foreman, builder, inspector, homeowner, walkthrough -->
 
 Producer: each skill (last line of its report) · Consumers: **homeowner, walkthrough, the human caller**
 
@@ -53,6 +53,10 @@ Orchestrators route on the **exact** string. A rename here silently mis-routes a
 
 | Skill | Status line | Routes to |
 |---|---|---|
+| scaffold | `SCAFFOLDED` | proceed (architect) |
+| scaffold | `SCAFFOLD_STOPPED: <reason>` | **halt** — it found existing code or a full skeleton, or could not load its contract |
+| adopt | `ADOPTED` | proceed (architect in adapt mode) |
+| adopt | `ADOPT_STOPPED: <reason>` | **halt** — it needs the caller (no real test command found, git choice, contract not loaded) |
 | architect | `READY` | proceed (foreman) |
 | architect | `READY · ASSUMPTIONS: N` | proceed; assumptions non-blocking, surfaced to human |
 | architect | `OPEN_QUESTIONS: N` | **halt** — architect's only blocking status |

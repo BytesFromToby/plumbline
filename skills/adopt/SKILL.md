@@ -111,3 +111,5 @@ State:
 - the History mode.
 
 Then tell the caller the next step: **run `architect` in adapt mode** against the recorded spec source to ingest specs into `Planning/specs/`, then `foreman` → `builder` → `inspector` as usual.
+
+End the report with your status line (TERMS §4), as its last line: `ADOPTED`, or `ADOPT_STOPPED: <reason>` when you stopped to ask the caller (no real test command, the git choice) or the contract slice would not load.

@@ -106,7 +106,7 @@ Set the contract's `## History` **Mode:** line to the chosen mode — `git` by d
 caller asked for a no-git project.
 
 **git mode only —** finish with the first commit: the skeleton plus `CLAUDE.md`, message like
-`Scaffold: project skeleton + contract (Plumbline v1.0)`. In `none` mode there is nothing to
+`Scaffold: project skeleton + contract (Plumbline v[the contract's version])`. In `none` mode there is nothing to
 commit; the files on disk are the record.
 
 ---
@@ -119,4 +119,6 @@ List what was created vs. already present, and note that the contract's Stack/Co
 2. Run **foreman** to generate the blueprint from the spec.
 3. Run **builder** slice by slice.
 4. Run **inspector** to prove the "Done when" items are met.
+
+End the report with your status line (TERMS §4), as its last line: `SCAFFOLDED`, or `SCAFFOLD_STOPPED: <reason>` when Step 1 stopped (existing code, a full skeleton) or the contract slice would not load.
 
