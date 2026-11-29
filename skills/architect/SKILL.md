@@ -233,7 +233,7 @@ Measure what you produced:
 1. **Whole project spec** — number of `## Feature:` blocks and total line count.
 2. **Largest single feature** — line count of the biggest `## Feature:` block.
 
-If the project spec exceeds **6 features or ~500 lines**, or any single feature exceeds **~150 lines**, it's flagged. **Do not restructure — architect never splits specs.** Thresholds are tunable defaults, not law. Resolve the flag by mode:
+If the project spec exceeds **10 features or ~500 lines**, or any single feature exceeds **~150 lines**, it's flagged. **Do not restructure — architect never splits specs.** Thresholds are tunable defaults, not law. Resolve the flag by mode:
 
 - **Interview mode** — ask the user one question, framed around their forecast, not the line count:
 

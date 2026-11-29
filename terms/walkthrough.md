@@ -105,7 +105,7 @@ boundaries they sequence across — only they load it at runtime.
 - **Fresh eyes / structural independence.** inspector verifies only from artifacts (spec, blueprint, run/demo command, running software), never from the build conversation — ideally a separate subagent. Orchestrators spawn inspector fresh; builder never grades its own work.
 - **Convention-coupled, not call-coupled.** Single-responsibility skills never call each other; they share file contracts and are sequenced by data dependency. Only the orchestrators (homeowner, walkthrough) invoke skills, and only to sequence — they reimplement nothing.
 - **No stage does the next one's job.** inspector can't edit the spec or a criterion to pass; builder can't invent requirements; surveyor and inspector never fix code.
-- **Size flag.** A spec trips the flag past **6 features**, **~500 lines**, or any single feature **~150 lines** (tunable defaults). architect flags but **never splits**; restructure is a human decision. The flag never blocks a build.
+- **Size flag.** A spec trips the flag past **10 features**, **~500 lines**, or any single feature **~150 lines** (tunable defaults; the feature count was 6 until two testbed trials showed it firing on small single-tool specs of 7 and 8 short blocks). architect flags but **never splits**; restructure is a human decision. The flag never blocks a build.
 
 ---
 

@@ -126,7 +126,7 @@ invisible.
    architect re-files it as an Open Question (which then halts). Cheap, low-surprise defaults pass.
 3. **Tractability — is it too big to build in one autonomous pass?**
    - Weigh architect's `SIZE_FLAGGED` signal plus your own read against the size thresholds
-     (6 features / ~500 lines / a ~150-line feature).
+     (10 features / ~500 lines / a ~150-line feature).
    - **You do not split it yourself.** Splitting a spec into per-feature specs + a reference tier is
      an architecture decision, and Homeowner never makes one unattended.
 
