@@ -42,7 +42,7 @@ For each `[automated]` item:
 - **Judge the test's fidelity, not just its result.** A green test proves the criterion only if
   the test encodes it. Read the backing test and ask: *would this test fail if the criterion
   were violated?* Vacuous assertions, behavior mocked away, the wrong route or fixture
-  exercised — any of these means the item is **not proven**, however green the run. Use the test's `**Red:**` mark: `seen` is evidence it could fail; no mark, or a `n/a` whose reason doesn't hold up, is a finding. For a test with no `seen` (a negative test, an `n/a`, a test noted as staying green), run the **break-the-code check**: on a scratch copy of the project, never the project itself, break the behavior it guards and confirm the test goes red; name the break in the report. A test no reasonable break turns red is `fidelity: weak`. Record
+  exercised — any of these means the item is **not proven**, however green the run. Use the test's `**Red:**` mark: `seen` is evidence it could fail; no mark, or a `n/a` whose reason doesn't hold up, is a finding. For a test with no `seen` (a negative test, an `n/a` or `import only` mark, a test noted as staying green), run the **break-the-code check**: on a scratch copy of the project, never the project itself, break the behavior it guards and confirm the test goes red; name the break in the report. A test no reasonable break turns red is `fidelity: weak`. Record
   `fidelity: ok` or `fidelity: weak — [reason]` per item. A weak test is a finding routed to
   builder, never a pass. This check matters most when an economy model wrote the tests for its
   own code.

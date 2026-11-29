@@ -27,7 +27,7 @@ this slice, and reading beyond it spends fresh eyes on things you may not act on
   could fail; weigh it in the fidelity call. A test step with no Red mark, or a `n/a` whose reason
   doesn't hold up, is a finding.
 - **Break-the-code check for every test this slice wrote that has no `seen`** (negative tests, `n/a`
-  marks, tests the builder said stayed green). On a scratch copy of the project, never the project
+  and `import only` marks, tests the builder said stayed green). On a scratch copy of the project, never the project
   itself, break the behavior the test guards and confirm the test goes red; name the break you used.
   A test you can't turn red by any reasonable break is `fidelity: weak`. Delete the copy after.
 - Note any **Deviation** entries the builder logged in this slice — confirm they don't break the
