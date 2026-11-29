@@ -4,6 +4,8 @@
 
 A **"trust, but verify"** set of Claude Code agent skills that build code in a trackable way (reporting their own deviations as they go) for more accountable AI development.
 
+The method is **acceptance-test-driven development (ATDD)**. Each feature's acceptance criteria are written into the spec before any code exists, and each automated one becomes a committed test that is seen failing before the code that makes it pass is written.
+
 - **Agents build, you approve.** Work moves across single-responsibility stages from spec to signed-off code. Each stage stops for your sign-off at its handoff.
 - **No stage does the next one's job.** `inspector` can't edit the spec to pass a test; `builder` can't invent requirements. Those boundaries are what keep it honest.
 - **Coordinated by files, not calls.** Stages never call each other, so any one runs on its own, and the spec stays the single source of truth end to end.
@@ -41,7 +43,7 @@ Plumbline runs in two directions. **Build** takes an idea to verified code throu
 | **builder** | Writing the code | Code + committed tests, executed one slice at a time, with a deviation log |
 | **inspector** | Proving it works | An evidence report; a dated PASS/FAIL stamp on the blueprint |
 
-Each stage hands off through the filesystem: the agent does the work, the human stays the judge. **Or hand the whole job to `homeowner`:** give it a written brief and it runs the build unattended, standing its own spec self-review in place of the human gate and halting only when it hits a gap it can't safely cross (an unresolved Open Question, a stuck builder, a failed inspection). It can't grade its own work; `inspector` always runs as a separate agent.
+Each stage hands off through the filesystem: the agent does the work, the human stays the judge. **Or hand the whole job to `homeowner`:** it runs the build unattended from a written brief and halts at any gap it can't safely cross ([how it decides](DIRECTIONS.md#running-by-hand-vs-unattended)).
 
 ### Maintain: keep a built project honest
 
@@ -86,11 +88,14 @@ The orchestrators sit outside the table because they mostly sequence, but each h
 
 ## Principles
 
+- **Acceptance tests first (ATDD).** The spec's `Done when` items are the acceptance tests, written before the code. `foreman` places each test's step before the code it checks, and `builder` runs it red, then writes the code that turns it green.
 - **The spec is the spine.** `architect` writes it, `builder` checks its work against it, `inspector` verifies the running software against it. The blueprint in the middle is a disposable plan; the spec is truth at both ends *and* in the middle.
 - **Evidence over assertion.** "Done" means *shown* to work. `inspector` runs the software and captures output; a bare "PASS" is not evidence.
 - **Independence is structural, not promised.** `inspector` runs with fresh eyes (ideally as a separate agent that never saw the build), so "no stake in the outcome" is enforced by isolation, not good intentions.
 - **Convention-coupled, not call-coupled.** The single-responsibility skills never call each other. They share documented file contracts and are sequenced by data dependency. The orchestrators invoke them only to sequence; every skill stays independently runnable.
 - **Proportional ceremony.** A one-line fix doesn't get a decision doc; a schema change does. Gates are sized to the work.
+- **Style belongs to the project.** Plumbline carries no style rules. Each project's contract names its style and a lint command, and the tool does the enforcing.
+- **Supervised runs follow ICM; unattended runs leave it on purpose.** Run by hand, a person reads each handoff before the next stage starts, as [Interpretable Context Methodology](https://arxiv.org/abs/2603.16021) expects. `homeowner` and `walkthrough` skip that human gate and put a self-review plus a separate `inspector` in its place. That needs a host that can start subagents, so the orchestrators are Claude Code only; the single-stage skills are plain instruction files.
 - **Gates must earn their place.** Every stop, check, and document exists to catch a specific failure. The ones that don't get cut. This framework has been pruned as hard as it's been built.
 
 **Design priorities, in order:** *repeatable > reliable > easy > fast.* When they conflict, the higher one wins.
@@ -107,7 +112,7 @@ Acceptance criteria live *inline in the spec*, attached to each feature, rather 
 - the dashboard's 4 KPI cards sit above the fold at 1280px                    [human-required]
 ```
 
-- `[automated]`: `foreman` plans a committed test that encodes it; `builder` writes that test; `inspector` runs it. "Automated" means *there is a test*, not "the agent improvised a check."
+- `[automated]`: `foreman` plans a committed test that encodes it; `builder` writes that test and runs it red before writing the code (recording a `Red:` mark); `inspector` runs it. "Automated" means *there is a test*, not "the agent improvised a check."
 - `[human-required]`: `inspector` captures evidence (e.g. a screenshot) but never grades it; the human signs it off.
 
 A green test proves a criterion only if the test *encodes* it, so at final sign-off `inspector` also reads each backing test and asks: *would this fail if the criterion were violated?* A test that can't fail is a finding, not a pass.

@@ -34,6 +34,8 @@ scaffold ─▶ architect ─▶ foreman ─▶ builder ─▶ inspector
 4. **`builder`**: writes the code and the committed tests, one slice at a time.
 5. **`inspector`**: runs the software and proves each `**Done when:**` item; stamps PASS/FAIL.
 
+The `**Done when:**` items are the project's acceptance tests (Plumbline works as acceptance-test-driven development, ATDD): written in the spec first, encoded as committed tests, each seen failing before its code is written.
+
 ### Existing project (brownfield)
 
 ```
@@ -75,6 +77,8 @@ Whatever the level, **the final sign-off is always inspected**, and no `[inspect
 ## Folder conventions: where things live
 
 **`Planning/` = human intent (specs + reference) · `Plumbline/` = everything the workflow generates.** Code lives wherever the stack puts it, outside both.
+
+The canonical list is `TERMS.md` §8; this table and each project's `CLAUDE.md` follow it.
 
 | Path | Holds |
 |------|-------|
@@ -145,6 +149,10 @@ plumbline/
 │   ├── audit.py   # deterministic contract audit + terms/ slice generator (run in CI)
 │   ├── auditor.md # the semantic-pass runbook
 │   └── README.md  # how the audit system works (portable to other projects)
+├── testbed/      # briefs Plumbline builds from, each with a hidden grader; RESULTS.md
+├── examples/     # a worked homeowner run (mdtoc)
+├── docs/         # plans/ (upcoming versions) · known-issues/
 ├── .github/workflows/audit.yml   # runs the audit on every push
+├── AGENTS.md · CLAUDE.md          # entry file for an agent working on Plumbline (CLAUDE.md imports AGENTS.md)
 ├── README.md · DIRECTIONS.md · LICENSE
 ```
