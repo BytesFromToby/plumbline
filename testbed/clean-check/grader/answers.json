@@ -1,0 +1,187 @@
+{
+ "source": "Walkdown Fixtures/ANSWERS/02.6-builder.json, case clean-repo (Walkdown 0.4.2, Apache-2.0)",
+ "expect": [
+  {
+   "id": "clean-todo",
+   "polarity": "gate",
+   "check": "clean.unfinished",
+   "file": ".claude/skills/notes/SKILL.md",
+   "line": 9,
+   "match": {
+    "kind": {
+     "eq": "todo"
+    }
+   },
+   "note": "slice 6 (owner, 2026-10-27): is it current and clean: a TODO marker."
+  },
+  {
+   "id": "clean-placeholder",
+   "polarity": "gate",
+   "check": "clean.unfinished",
+   "file": ".claude/skills/notes/SKILL.md",
+   "line": 10,
+   "match": {
+    "kind": {
+     "eq": "placeholder"
+    }
+   },
+   "note": "slice 6 (owner, 2026-10-27): is it current and clean: [placeholder]."
+  },
+  {
+   "id": "clean-template-var",
+   "polarity": "gate",
+   "check": "clean.unfinished",
+   "file": ".claude/skills/notes/SKILL.md",
+   "line": 11,
+   "match": {
+    "kind": {
+     "eq": "placeholder"
+    }
+   },
+   "note": "slice 6 (owner, 2026-10-27): is it current and clean: {{name}} outside a template folder."
+  },
+  {
+   "id": "clean-draft",
+   "polarity": "gate",
+   "check": "clean.unfinished",
+   "file": ".claude/skills/notes/SKILL.md",
+   "line": 12,
+   "match": {
+    "kind": {
+     "eq": "draft"
+    }
+   },
+   "note": "slice 6 (owner, 2026-10-27): is it current and clean: WIP."
+  },
+  {
+   "id": "clean-fenced",
+   "polarity": "negative",
+   "check": "clean.unfinished",
+   "file": ".claude/skills/notes/SKILL.md",
+   "line": 20,
+   "note": "A TODO in a fenced example is the example's."
+  },
+  {
+   "id": "clean-script",
+   "polarity": "gate",
+   "check": "clean.unfinished",
+   "file": "scripts/run.py",
+   "line": 1,
+   "match": {
+    "kind": {
+     "eq": "todo"
+    }
+   },
+   "note": "slice 6 (owner, 2026-10-27): is it current and clean: a FIXME in a shipped script."
+  },
+  {
+   "id": "clean-template",
+   "polarity": "negative",
+   "check": "clean.unfinished",
+   "file": "templates/note.md",
+   "note": "A template's placeholders are what it ships (owner, 2026-10-27)."
+  },
+  {
+   "id": "clean-readme",
+   "polarity": "negative",
+   "check": "clean.unfinished",
+   "file": "README.md",
+   "note": "A file written for people."
+  },
+  {
+   "id": "clean-dated",
+   "polarity": "gate",
+   "check": "clean.dated",
+   "file": ".claude/skills/notes/SKILL.md",
+   "line": 13,
+   "note": "slice 6 (owner, 2026-10-27): is it current and clean: a month and year, as in the published guidance's own example."
+  },
+  {
+   "id": "clean-as-of",
+   "polarity": "gate",
+   "check": "clean.dated",
+   "file": ".claude/skills/notes/SKILL.md",
+   "line": 14,
+   "note": "slice 6 (owner, 2026-10-27): is it current and clean: 'as of'."
+  },
+  {
+   "id": "clean-latest",
+   "polarity": "negative",
+   "check": "clean.dated",
+   "file": ".claude/skills/notes/SKILL.md",
+   "line": 15,
+   "note": "Relative words are left out (owner, 2026-10-27)."
+  },
+  {
+   "id": "clean-model-fm",
+   "polarity": "gate",
+   "check": "clean.model",
+   "file": ".claude/skills/notes/SKILL.md",
+   "line": 4,
+   "match": {
+    "model": {
+     "eq": "claude-sonnet-4-5-20250929"
+    },
+    "where": {
+     "eq": "frontmatter"
+    }
+   },
+   "note": "slice 6 (owner, 2026-10-27): is it current and clean: a pinned ID."
+  },
+  {
+   "id": "clean-model-text",
+   "polarity": "gate",
+   "check": "clean.model",
+   "file": ".claude/skills/notes/SKILL.md",
+   "line": 16,
+   "match": {
+    "model": {
+     "eq": "gpt-4o"
+    },
+    "where": {
+     "eq": "text"
+    }
+   },
+   "note": "slice 6 (owner, 2026-10-27): is it current and clean: another vendor's ID."
+  },
+  {
+   "id": "clean-model-code",
+   "polarity": "gate",
+   "check": "clean.model",
+   "file": "scripts/run.py",
+   "line": 2,
+   "match": {
+    "model": {
+     "eq": "claude-3-5-haiku-20241022"
+    },
+    "where": {
+     "eq": "code"
+    }
+   },
+   "note": "slice 6 (owner, 2026-10-27): is it current and clean: in code."
+  },
+  {
+   "id": "clean-alias",
+   "polarity": "negative",
+   "check": "clean.model",
+   "file": ".claude/agents/helper.md",
+   "note": "An alias follows the provider's version."
+  },
+  {
+   "id": "clean-older",
+   "polarity": "gate",
+   "check": "clean.older",
+   "file": ".claude/skills/notes/SKILL.md",
+   "line": 17,
+   "match": {
+    "tool": {
+     "eq": "Task"
+    },
+    "now": {
+     "eq": "Agent"
+    }
+   },
+   "note": "slice 6 (owner, 2026-10-27): is it current and clean: an older tool name in text."
+  }
+ ]
+}

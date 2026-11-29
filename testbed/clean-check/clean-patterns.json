@@ -1,0 +1,54 @@
+{
+  "_about": "Pattern data for cleancheck. Every regex is Python re syntax. Load this file at run time; do not copy the patterns into code.",
+  "unfinished": {
+    "todo": {
+      "exact": [
+        "(?<![\\w-])(TODO|FIXME|XXX|HACK)\\b"
+      ]
+    },
+    "placeholder": {
+      "any_case": [
+        "\\blorem ipsum\\b",
+        "\\[(placeholder|insert [^\\]]{1,40}|tbd)\\]",
+        "\\bREPLACE[_ ]?ME\\b",
+        "\\{\\{\\s*[\\w.-]+\\s*\\}\\}"
+      ]
+    },
+    "draft": {
+      "exact": [
+        "\\b(DRAFT|WIP)\\b"
+      ],
+      "any_case": [
+        "\\bwork in progress\\b",
+        "\\bnot yet implemented\\b",
+        "\\bcoming soon\\b",
+        "\\bunder construction\\b"
+      ]
+    }
+  },
+  "template_paths": [
+    "(^|/)templates?/",
+    "template[^/]*$"
+  ],
+  "months": "(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\\.?",
+  "dated": [
+    "\\b(before|after|since|until|by)\\s+({months}\\s+(\\d{1,2},?\\s+)?)?(19|20)\\d\\d(-[01]\\d(-[0-3]\\d)?)?\\b",
+    "\\bQ[1-4]\\s+(19|20)\\d\\d\\b",
+    "\\bas of\\b"
+  ],
+  "models": [
+    "\\bclaude-(?:(?:opus|sonnet|haiku|fable|instant)-\\d[a-z0-9.-]*|\\d[a-z0-9.-]*-(?:opus|sonnet|haiku|instant)[a-z0-9.-]*)",
+    "\\bgpt-(?:3\\.5|4o?|4\\.1|4\\.5|5)(?:[a-z0-9.-]*)",
+    "\\bo[1345]-(?:mini|pro|preview)\\b",
+    "\\bgemini-(?:\\d(?:\\.\\d)?|pro|ultra|flash)[a-z0-9.-]*",
+    "\\bllama-?\\d(?:\\.\\d)?[a-z0-9.:-]*",
+    "\\b(?:mistral|mixtral|codestral|devstral)-[a-z0-9.-]*\\d[a-z0-9.-]*",
+    "\\bqwen\\d(?:\\.\\d)?[a-z0-9.:-]*",
+    "\\bdeepseek-(?:r\\d|v\\d|coder)[a-z0-9.-]*"
+  ],
+  "older_tools": {
+    "Task": "Agent",
+    "MultiEdit": "Edit",
+    "TaskOutput": "Read"
+  }
+}
