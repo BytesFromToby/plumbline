@@ -165,7 +165,7 @@ Report slice completion:
 - Files written or modified
 - Any deviations logged
 
-**On the final slice only — write the deviation file first.** Scan every `**Deviation:**` note across **all slices in every part file** of the blueprint (`_p-1`, `_p-2`, … — not just the part you finished in) and consolidate them into `Plumbline/deviations/Deviations_[feature]_[YYYY-MM-DD]_[HH-MM].md` (create the `Plumbline/deviations/` folder if it doesn't exist). The name and header point back to the blueprint they came from. Write it even if there were none (record "None." explicitly, so the absence is verified, not forgotten).
+**On the final slice only — write the deviation file first.** Take the `_YYYY-MM-DD_HH-MM` in its name from the clock at the moment you write it (TERMS §8), never an estimate. Scan every `**Deviation:**` note across **all slices in every part file** of the blueprint (`_p-1`, `_p-2`, … — not just the part you finished in) and consolidate them into `Plumbline/deviations/Deviations_[feature]_[YYYY-MM-DD]_[HH-MM].md` (create the `Plumbline/deviations/` folder if it doesn't exist). The name and header point back to the blueprint they came from. Write it even if there were none (record "None." explicitly, so the absence is verified, not forgotten).
 
 ```
 # Deviations — [Feature]

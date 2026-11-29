@@ -48,7 +48,7 @@ Before starting, identify:
 4. Record all of this as the baseline in WalkthroughLog.
 
 ### Phase 2 — Spec drift
-Run the **surveyor** skill to detect drift — do not reimplement detection here. Then act on its report:
+Run the **surveyor** skill to detect drift — do not reimplement detection here. Read the clock first and pass surveyor the current `YYYY-MM-DD_HH-MM` for its report name (it has no shell). Then act on its report:
 - **Drift, Quick-Path fix:** correct the code to match the spec, run tests, log it.
 - **Drift, Full-Path fix:** log to Recommendations (do not apply).
 - **Unimplemented / Undocumented / Untested automated criteria:** log to Recommendations with priority. (Adding a missing test is Quick-Path — you may do it in Phase 3.)

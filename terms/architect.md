@@ -119,6 +119,8 @@ Every skill must agree byte-for-byte. `[feature]` is the feature's lowercase slu
 
 **Every generated report under `Plumbline/` carries `_YYYY-MM-DD_HH-MM`** (hyphens) — so reruns sort by time and never overwrite a prior run. Blueprint **stamps** use `HH:MM` (colon — they are text, not filenames). The append-only decision log stays date-only (`[feature]_YYYY-MM-DD.md`).
 
+**Times come from the clock.** Read the date and time when you write the file or stamp (e.g. `date +%Y-%m-%d_%H-%M` in a POSIX shell, `Get-Date -Format yyyy-MM-dd_HH-mm` in PowerShell); never estimate or invent one. A skill with no shell (surveyor) takes the time from its caller. Run directly with no time given, it writes `00-00` for the time and says so in the report.
+
 ---
 
 ## §10 — Contract & lifecycle terms
