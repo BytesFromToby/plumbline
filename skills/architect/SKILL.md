@@ -221,6 +221,7 @@ Mechanical checks on your own output. You wrote the spec, so **fix what you can*
 - Every `## Feature:` block has a `**Done when:**` section. A missing one means you under-specced — write it, or if you lack the information, record the gap as an Open Question.
 - Every Done-when line carries exactly one tag: `[automated]` or `[human-required]`. No untagged criteria.
 - `## Scope` has a `Does:` and at least one hard `Does NOT:`.
+- **Every rule the brief (or ingested doc) states is pinned by a criterion.** Walk its rules one by one: each needs at least one Done-when item that would fail if that rule broke. A rule with none can break silently; add the item.
 - No template placeholders or empty sections left behind.
 - Every gap the brief left is accounted for in **`## Assumptions`** (a low-surprise default you built against) or **`## Open Questions`** (a fork you couldn't safely default). **In brief-expansion mode this is load-bearing** — these two lists are the only signal homeowner (or, in interview mode, the human) gets about where the brief was thin and what you did about it. A gap filled by a guess that appears in *neither* list is a silent guess — the thing this whole path exists to prevent.
 

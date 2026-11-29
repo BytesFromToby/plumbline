@@ -113,7 +113,9 @@ invisible.
 **Ask, in order:**
 
 1. **Faithfulness — does the spec do what the brief asked?**
-   - Everything the brief asked for appears in the spec — nothing dropped.
+   - Everything the brief asked for appears in the spec — nothing dropped. That includes the
+     criteria: every rule the brief states is pinned by at least one Done-when item. A brief rule
+     with no criterion is dropped in practice (nothing would catch it breaking): treat it as drift.
    - The spec adds nothing the brief didn't ask for and that isn't a necessary, conventional
      implication — no hallucinated scope.
    - Every default architect made is recorded — in `## Assumptions` or `## Open Questions` — not
