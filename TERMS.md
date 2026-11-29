@@ -70,7 +70,7 @@ Blueprint: `Plumbline/blueprints/[feature]_BP.md`, or part files past 10 slices 
 | Token | Producer → Consumers | Meaning |
 |---|---|---|
 | `**Deviation:** [what changed and why]` | builder → inspector, foreman, walkthrough | A behavior-preserving change to *how* a step was done (§6). Logged under the step's checkbox. |
-| `**Red:** seen — [failure line]` / `**Red:** n/a — [reason]` | builder → inspector | Red-before-green record under a test step's checkbox: the new test was run before the code and failed for the expected reason (`seen`), or could not be (`n/a`, with why). A test step without one is a fidelity finding (§6). |
+| `**Red:** seen — [failure line]` / `**Red:** n/a — [reason]` | builder → inspector | Red-before-green record under a test step's checkbox: the new test was run before the code and failed for the expected reason (`seen`), or could not be (`n/a`, with why: `already built by [step]`, `negative test: [names]`, `sabotage step`). A test step without one is a fidelity finding (§6). |
 | `**Fix:** [item] — [what changed] (YYYY-MM-DD)` | builder (fix mode) → inspector | A repair logged under the affected slice. |
 | `**STALE — spec changed YYYY-MM-DD**` | foreman → builder, inspector | Marks a slice whose spec basis changed on regeneration; the slice is rewritten, its prior stamp kept. |
 | `✅ Inspector: PASS — YYYY-MM-DD HH:MM` | inspector → builder, foreman, inspector | Dated pass stamp on a slice or the final checkpoint. **Colon in the time** (`HH:MM`). |
@@ -139,7 +139,7 @@ Decision rules more than one skill applies. The **test** is the contract — kee
   How → **Deviation** (log it, keep going). What → **Stuck** (stop and report). The step's Done-When is the arbiter: if it still passes the same way, it was a deviation.
 
 - **Test fidelity** — inspector judges; surveyor's static counterpart; foreman plans for it.
-  Test: *would this test fail if the criterion were violated?* No → the criterion is **unproven**, however green the run — a finding routed to builder, never a pass. Recorded `fidelity: ok` or `fidelity: weak — [reason]`. Evidence: the test's `**Red:**` mark (§3); `seen` supports ok, a missing mark or an unexplained `n/a` is a finding.
+  Test: *would this test fail if the criterion were violated?* No → the criterion is **unproven**, however green the run — a finding routed to builder, never a pass. Recorded `fidelity: ok` or `fidelity: weak — [reason]`. Evidence: the test's `**Red:**` mark (§3); `seen` supports ok, a missing mark or an unexplained `n/a` is a finding. A test without `seen` (`n/a — negative test`, `n/a — sabotage step`, any other `n/a`) gets inspector's **break-the-code check**: break a scratch copy of the code, never the project, and the test must go red.
 
 ---
 

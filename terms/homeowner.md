@@ -106,7 +106,7 @@ Decision rules more than one skill applies. The **test** is the contract — kee
   How → **Deviation** (log it, keep going). What → **Stuck** (stop and report). The step's Done-When is the arbiter: if it still passes the same way, it was a deviation.
 
 - **Test fidelity** — inspector judges; surveyor's static counterpart; foreman plans for it.
-  Test: *would this test fail if the criterion were violated?* No → the criterion is **unproven**, however green the run — a finding routed to builder, never a pass. Recorded `fidelity: ok` or `fidelity: weak — [reason]`. Evidence: the test's `**Red:**` mark (§3); `seen` supports ok, a missing mark or an unexplained `n/a` is a finding.
+  Test: *would this test fail if the criterion were violated?* No → the criterion is **unproven**, however green the run — a finding routed to builder, never a pass. Recorded `fidelity: ok` or `fidelity: weak — [reason]`. Evidence: the test's `**Red:**` mark (§3); `seen` supports ok, a missing mark or an unexplained `n/a` is a finding. A test without `seen` (`n/a — negative test`, `n/a — sabotage step`, any other `n/a`) gets inspector's **break-the-code check**: break a scratch copy of the code, never the project, and the test must go red.
 
 ---
 
