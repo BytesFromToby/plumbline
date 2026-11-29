@@ -54,7 +54,7 @@ Blueprint: `Plumbline/blueprints/[feature]_BP.md`, or part files past 10 slices 
 | Token | Meaning |
 |---|---|
 | `**Scope:**` | One-sentence slice scope — what the codebase can do once the slice is done. |
-| `**Build:**` | What a step implements: exact file paths and identifiers, no guessing. |
+| `**Build:**` | What a step must achieve: exact file paths and identifiers, the tests to write (inputs and expected results as data) or turn green, and constraints. Never implementation code; the builder writes the code. |
 | `**Test:**` | The runnable check for a step — the project's *real* test command (from `CLAUDE.md`). |
 | `**Done When:**` | A step's observable pass condition. **Capital `When`.** Step-level — distinct from the spec's `**Done when:**` (§1). |
 | `**Stuck If:**` | The condition under which a step requires human input. |

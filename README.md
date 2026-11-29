@@ -77,10 +77,10 @@ Plumbline is built so capability is spent where it pays and saved where it doesn
 |-------|-------|-----|
 | `architect` | strong | elicits the spec, the one artifact everything else hangs on |
 | `foreman` | strong | plans the slices, commits a test per criterion, writes the forward constraints a budget builder needs |
-| `builder` | **economy** | fine-grained steps with exact names and addresses; the blueprint *is* the hand-holding |
+| `builder` | **economy** | fine-grained steps with exact names, addresses and test expectations; it writes the code that turns each named test green |
 | `inspector` | strong | judges evidence and test fidelity; the last line of defense, never the place to save money |
 
-The blueprint's granularity isn't ceremony; it's the exchange rate. The finer the `foreman` plans, the cheaper the `builder` can be. And because the builder model can differ run to run, `foreman` always plans for the *weakest* builder that might show up: a strong model following fine steps loses minutes; a weak model improvising through coarse steps loses the build.
+The blueprint's granularity isn't ceremony; it's the exchange rate. The finer the `foreman` plans (exact tests, inputs and expected results, never the code itself), the cheaper the `builder` can be. And because the builder model can differ run to run, `foreman` always plans for the *weakest* builder that might show up: a strong model following fine steps loses minutes; a weak model improvising through coarse steps loses the build.
 
 The orchestrators sit outside the table because they mostly sequence, but each holds one judgment seat of its own (`homeowner`'s spec self-review, `walkthrough`'s Quick-Path triage). Run both strong.
 
