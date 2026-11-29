@@ -41,7 +41,7 @@ EDGE = {
         "See claude-fable-5.md for notes.", "Use claude-opus-4-1-latest or `claude-haiku-4-5`.",
         "Models: claude-sonnet-4-5 and Claude-Sonnet-4-5 again.",
         "Call the MultiEdit tool, then Task( x ), then `TaskOutput` and the MultiEdit tool again.",
-        "Task is a word here.", "~~~~", "TODO in tilde fence", "~~~", "still inside, the close was short",
+        "Task is a word here.", "Call the SubTask tool, then the Task tools.", "~~~~", "TODO in tilde fence", "~~~", "still inside, the close was short",
         "~~~~", "TODO after fence.", "````", "```", "TODO inside four-tick fence", "````",
         "Greet {{ user.name }} here.", "lorem ipsum filler", "Set REPLACE_ME first.", "",
     ]).encode(),
@@ -62,7 +62,7 @@ EDGE = {
     "config.yaml": b"model: gemini-2.5-pro  # TODO\n",
     "llama.txt": b"run llama3.1:8b and qwen3:8b and deepseek-r1 and o3-mini\n",
     "frontmatter-only.md": b"---\nname: x\n---\n",
-    "fm-unclosed.md": b"---\nTODO here\nmore\n",
+    "fm-unclosed.md": b"---\nTODO here\nmore\nAs of now, use v2.\nUse the `Task` tool.\n",
     "empty.md": b"",
 }
 

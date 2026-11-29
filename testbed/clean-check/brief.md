@@ -68,7 +68,10 @@ Extra fields: `model` (the ID as written) and `where` (`frontmatter`, `code` or 
 Extra fields: `tool` (the old name) and `now` (the current name, from `older_tools`).
 
 - Only in Markdown text regions of files whose audience is **model** or **subagent**.
-- A tool is named outright when it appears (case-sensitive) as `` `Name` ``, as `Name tool`, or as `Name(` with a word boundary before it, where Name is a key of `older_tools`.
+- A tool is named outright when it appears (case-sensitive), where Name is a key of `older_tools`, in one of three forms:
+  - `` `Name` ``: the name alone between two backticks;
+  - `Name tool` as whole words: a word boundary before Name and after `tool`, one space between (so `SubTask tool` and `Task tools` don't count);
+  - `Name(`: a word boundary before Name (so `SubTask(` doesn't count).
 - Each distinct tool once per line, in the order it first appears.
 
 ## Done when

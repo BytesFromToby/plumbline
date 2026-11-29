@@ -4,9 +4,38 @@ One row per trial, newest first. A trial's own reports (run log, spec, blueprint
 
 | Date | Entry | Plumbline | How it ran | Plumbline's own outcome | Grade (fixture rows · edge · corpora) | Notes |
 |---|---|---|---|---|---|---|
+| 2026-11-29 | clean-check (trial 4) | v1.2 with trial-3 fixes (`7a8cc6b`) | same as trials 1-3 | Phase 3 DRIFTED once (spec contradicted the brief's frontmatter rule); owner chose re-run architect; then SIGNED OFF: 60/60 criteria, 93 tests, 2 mid-slice inspections PASS; 10 `seen`, 10 `n/a`, 0 `import only` | PASS on the grader as first run; **FAIL (1 extra) on the stricter grader** | brief ambiguity, see below |
 | 2026-11-29 | clean-check (trial 3) | v1.2 branch with trial-2 fixes (`8c97409`) | same as trials 1-2 | SIGNED OFF: 51/51 criteria, 60 tests; Slice 2 FAILED once, fixed in 1 cycle, then PASS; 12 `seen`, 5 `n/a — negative test`, 2 `n/a — sabotage step` | **PASS**: 16/16 · 34/34 · 0 missing, 0 extra on 4 corpora (648 findings) | checks the trial-2 fixes; findings below |
 | 2026-11-29 | clean-check (trial 2) | v1.2 branch, finished (`bee802e`) | same as trial 1 | SIGNED OFF: 47/47 criteria, 56 tests, 2 mid-slice inspections (Slices 1 and 3 PASS); 14 `Red: seen`, 1 `n/a` | **PASS**: 16/16 · 34/34 · 0 missing, 0 extra on 4 corpora (648 findings) | C3 check; findings below |
 | 2026-11-29 | clean-check | v1.2 branch (C4 only) | homeowner by hand, workers as separate agents; builder on Sonnet | SIGNED OFF: 49/49 criteria, 85 tests, 1 mid-slice inspection (Slice 4 PASS) | **PASS**: 16/16 · 34/34 · 0 missing, 0 extra on 4 corpora (648 findings) | first trial, baseline before C2/C3. Process findings below. |
+
+## The grader got stricter after trial 4
+
+Trial 4's spec read the brief's `Name tool` form as a plain substring, while Walkdown requires whole words. No case in the grader's corpora told the two apart, so every trial graded PASS. Two edge cases were added to the generated corpus (`Call the SubTask tool, then the Task tools.`, and a dated line plus `` `Task` `` inside unclosed frontmatter), and all four trials were re-graded. Walkdown's own code still passes.
+
+| Trial | Stricter grade | Why |
+|---|---|---|
+| 1 | FAIL, 1 extra | spec: "nothing is required after `tool` (`Task tools` matches)" |
+| 2 | FAIL, 1 extra | spec: "a word boundary, the name, one space, `tool`" (no boundary after) |
+| 3 | PASS | spec: "`tool` must end at a word boundary" |
+| 4 | FAIL, 1 extra | spec: "`Name tool` is a literal substring with no word boundary" |
+
+The cause is the brief: "as `Name tool`, or as `Name(` with a word boundary before it" doesn't say where the boundary applies. Each architect recorded its reading as an Assumption ("Confirm if wrong") and homeowner accepted it as a cheap edit, which is the process working as designed: a person reading the assumptions would have caught it. The brief is now explicit (whole words for `Name tool`). The unclosed-frontmatter case passes in all four; in trial 4 that is because Phase 3 sent the spec back.
+
+## 2026-11-29 clean-check trial 4: process findings
+
+Trial folder: `H:/Projects/PlumblineTrials/2026-11-29_clean-check-4`. Same brief (before the fix above), same models, v1.2 with the trial-3 fixes.
+
+**What the trial-3 fixes did:**
+- **Every brief rule pinned:** architect reported all brief rules covered; quote trimming and fences now have criteria.
+- **Import-only red:** foreman planned stubs in Slices 1-3 and ordered the build so tests observe through checks already built. Every red run failed on an assertion; 0 `import only` marks were needed.
+- **Building ahead:** none reported, within or across slices.
+
+**New findings:**
+1. **Homeowner's spec review caught a real misread before any code.** The spec said a file whose line 1 is `---` with no closing line has no frontmatter, contradicting the brief. Verdict DRIFTED, owner chose re-run architect, which fixed only that rule. The stricter grader shows the original reading would have produced wrong output. (Caveat: the homeowner in these trials also wrote the brief and knows the grader.)
+2. **Recorded assumptions carry real risk when nobody reads them.** The `Name tool` reading was recorded and accepted, and it was wrong against the reference. In an unattended run, "Confirm if wrong" only helps if a person confirms. Candidate: homeowner's closing report lists the assumptions that change observable output separately from cosmetic ones.
+3. **Foreman built the whole tool in a scratch copy to test its plan** (as in trial 1). It caught a real hazard, but it's the builder's job done early and doubles the build cost.
+4. **A criterion example can be too lucky.** The model-order criterion's sample listed IDs in the same order as the patterns, so a pattern-order bug would pass. The final inspector caught it with a break.
 
 ## 2026-11-29 clean-check trial 3: process findings
 
