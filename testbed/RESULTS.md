@@ -4,9 +4,25 @@ One row per trial, newest first. A trial's own reports (run log, spec, blueprint
 
 | Date | Entry | Plumbline | How it ran | Plumbline's own outcome | Grade (fixture rows · edge · corpora) | Notes |
 |---|---|---|---|---|---|---|
+| 2026-11-29 | clean-check (trial 2) | v1.2 branch, finished (`bee802e`) | same as trial 1 | SIGNED OFF: 47/47 criteria, 56 tests, 2 mid-slice inspections (Slices 1 and 3 PASS); 14 `Red: seen`, 1 `n/a` | **PASS**: 16/16 · 34/34 · 0 missing, 0 extra on 4 corpora (648 findings) | C3 check; findings below |
 | 2026-11-29 | clean-check | v1.2 branch (C4 only) | homeowner by hand, workers as separate agents; builder on Sonnet | SIGNED OFF: 49/49 criteria, 85 tests, 1 mid-slice inspection (Slice 4 PASS) | **PASS**: 16/16 · 34/34 · 0 missing, 0 extra on 4 corpora (648 findings) | first trial, baseline before C2/C3. Process findings below. |
 
-## 2026-11-29 clean-check: process findings
+## 2026-11-29 clean-check trial 2: process findings
+
+Trial folder: `H:/Projects/PlumblineTrials/2026-11-29_clean-check-2`. Same brief, same models, finished v1.2.
+
+**What the v1.2 changes did:**
+- **C3 red before green works.** Every one of the 14 test-writing steps carries `**Red:** seen` with a failure line that matches the real red run, and both inspectors used the marks as evidence. Foreman put every test step before its code with the expected failure written in.
+- **C2 handled the stdlib-only case.** Architect set `Style: PEP 8` and `Lint: none (stdlib only, no linter installed)`; builder and inspector skipped Lint and said so. A project with a real linter is still untested.
+- **Trial 1's two failures did not recur.** The blueprint came back unmarked, and the builder built only the current step.
+- **A leaner plan was enough.** The blueprint was 483 lines (trial 1: 1,009) with 56 tests (trial 1: 85), and the grade is still perfect.
+
+**New findings:**
+1. **Negative tests can't go red first.** A "gives no finding" test passes before any code exists (4 such tests here), and the per-step Red mark hides it. Both inspectors proved them by breaking code on a scratch copy. Options: an explicit `**Red:** n/a — negative test` per such test, or the break-the-code check written into the inspector skill.
+2. **Guard tests need a sabotage step**, and the contract half-forbids it. Foreman planned a "break it, show the guard fails, revert" step for the static safety tests. The builder ran it openly and it worked, but the builder skill says "never fake a red run (e.g. by breaking the code on purpose and then restoring it)". The rule should say a planned, visible, reverted sabotage step that proves a guard is allowed; manufacturing a Red mark is not.
+3. **The builder's self-report is not exact.** It claimed 17 `Red: seen`; the blueprint holds 14. Its deviations file again carries a time later than when it was written (both trials). The marks in the blueprint were right; the summary was not. Filenames should take `HH-MM` from the clock.
+4. **The size flag fired again** on feature count alone (7 > 6) for a 184-line spec. Two trials out of two.
+5. **Scaffold has no status token** (both trials), so homeowner routes on prose.
 
 The build was right; these are about how Plumbline got there. Trial folder: `H:/Projects/PlumblineTrials/2026-11-29_clean-check` (run log in `Plumbline/homeowner/`).
 
