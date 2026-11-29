@@ -4,8 +4,27 @@ One row per trial, newest first. A trial's own reports (run log, spec, blueprint
 
 | Date | Entry | Plumbline | How it ran | Plumbline's own outcome | Grade (fixture rows · edge · corpora) | Notes |
 |---|---|---|---|---|---|---|
+| 2026-11-29 | clean-check (trial 3) | v1.2 branch with trial-2 fixes (`8c97409`) | same as trials 1-2 | SIGNED OFF: 51/51 criteria, 60 tests; Slice 2 FAILED once, fixed in 1 cycle, then PASS; 12 `seen`, 5 `n/a — negative test`, 2 `n/a — sabotage step` | **PASS**: 16/16 · 34/34 · 0 missing, 0 extra on 4 corpora (648 findings) | checks the trial-2 fixes; findings below |
 | 2026-11-29 | clean-check (trial 2) | v1.2 branch, finished (`bee802e`) | same as trial 1 | SIGNED OFF: 47/47 criteria, 56 tests, 2 mid-slice inspections (Slices 1 and 3 PASS); 14 `Red: seen`, 1 `n/a` | **PASS**: 16/16 · 34/34 · 0 missing, 0 extra on 4 corpora (648 findings) | C3 check; findings below |
 | 2026-11-29 | clean-check | v1.2 branch (C4 only) | homeowner by hand, workers as separate agents; builder on Sonnet | SIGNED OFF: 49/49 criteria, 85 tests, 1 mid-slice inspection (Slice 4 PASS) | **PASS**: 16/16 · 34/34 · 0 missing, 0 extra on 4 corpora (648 findings) | first trial, baseline before C2/C3. Process findings below. |
+
+## 2026-11-29 clean-check trial 3: process findings
+
+Trial folder: `H:/Projects/PlumblineTrials/2026-11-29_clean-check-3`. Same brief, same models, v1.2 with the five trial-2 fixes.
+
+**All five trial-2 fixes showed up working:**
+- Scaffold ended `SCAFFOLDED`, and homeowner routed on it.
+- No size flag on a 9-feature, 163-line spec (the old threshold of 6 would have fired).
+- Foreman named every negative test up front; builder recorded 5 `n/a — negative test` marks, and paired "no finding" tests with a positive control where it could.
+- Both planned sabotage steps ran as normal steps and were reverted; recorded as `n/a — sabotage step`.
+- The deviations file was named with the clock time (11-49, matching the clock), and the builder's Red counts matched the blueprint exactly.
+- The final inspector ran its break-the-code check on every test without a `seen`, plus a spot check of `seen` tests. Every break turned its test red.
+
+**New findings:**
+1. **The first FAIL in three trials, and the mid-slice inspection paid for itself.** The builder logged Deviations saying it had written non-ASCII characters as `\u` escapes (a blueprint rule), but a byte scan found literal characters in four `.py` files. Behavior was correct; the written record was false. Fixed in one fix-mode cycle and re-passed by a fresh inspector. This is the kind of claim-vs-code gap the independent inspector exists for.
+2. **The builder built ahead inside a slice again** (wrote Step 8's file during Step 7, then moved it aside to recreate Step 7's state, and logged it as a deviation). Two trials out of three, despite the rule added after trial 1. A rule alone doesn't hold an economy builder; a check would (e.g. inspector comparing each step's files against what that step's Build names).
+3. **A `seen` from `ModuleNotFoundError` proves little.** Most red runs failed on a missing module, which shows the test calls the code, not that its assertions catch wrong behavior. Both inspectors said so and read the tests anyway. Candidate rule: a Red mark should come from an assertion failure against a stub, or be treated like `n/a` (break-the-code applies).
+4. **Small coverage gaps passed final**: `~~~` fences and quote trimming have no committed test (the Slice 2 re-inspector noted both; the spec's Done-when items don't demand them directly).
 
 ## 2026-11-29 clean-check trial 2: process findings
 
