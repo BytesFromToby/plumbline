@@ -18,7 +18,7 @@ This is acceptance-test-driven development turned on the framework. The grader i
 ## Running a trial
 
 1. Make a fresh folder outside this repo, e.g. `H:/Projects/PlumblineTrials/<date>_clean-check/`, and copy in `brief.md` and `clean-patterns.json`. Nothing else.
-2. Run Plumbline on it: `homeowner` with the brief, or the skills by hand.
+2. Run Plumbline on it: `homeowner` with the brief, or the skills by hand. Spawn each stage as its **real plugin agent** (`plumbline:scaffold`, `plumbline:architect`, `plumbline:foreman`, `plumbline:builder`, `plumbline:inspector`), so it has exactly the tools it ships with; foreman, for one, has no shell. Trials 1-4 used general-purpose agents told to follow the skill files, which gave every stage every tool. Tell each agent the blind rule: no reading the testbed, the reference implementation, or other trial folders.
 3. Grade the result:
 
 ```
