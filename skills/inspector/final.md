@@ -11,11 +11,12 @@ against the spec's `**Done when:**` items, which no mid-slice check ever touched
 - Read `CLAUDE.md` — the test command, the run/demo command, and the Lint command.
 - **Search the blueprint parts; don't read them cover to cover.** The step text is builder's
   business, already verified slice by slice — what final needs from the blueprint is exactly
-  three patterns. Grep every part file for:
+  four patterns. Grep every part file for:
   1. `[inspect]` slice headings, checked against `✅ Inspector: PASS` stamps — an unstamped
      flagged slice was **deferred** and is yours to inspect now (below);
   2. `**Deviation:**` lines — collect them all;
-  3. the final checkpoint and the `- [ ] **Fully inspected**` box — where your stamps go.
+  3. `**Red:**` marks — collect them; each committed test should have one (see Step 3);
+  4. the final checkpoint and the `- [ ] **Fully inspected**` box — where your stamps go.
 
   Read a slice in full **only** when the deferred sweep requires inspecting it.
 
@@ -41,7 +42,7 @@ For each `[automated]` item:
 - **Judge the test's fidelity, not just its result.** A green test proves the criterion only if
   the test encodes it. Read the backing test and ask: *would this test fail if the criterion
   were violated?* Vacuous assertions, behavior mocked away, the wrong route or fixture
-  exercised — any of these means the item is **not proven**, however green the run. Record
+  exercised — any of these means the item is **not proven**, however green the run. Use the test's `**Red:**` mark: `seen` is evidence it could fail; no mark, or a `n/a` whose reason doesn't hold up, is a finding. Record
   `fidelity: ok` or `fidelity: weak — [reason]` per item. A weak test is a finding routed to
   builder, never a pass. This check matters most when an economy model wrote the tests for its
   own code.

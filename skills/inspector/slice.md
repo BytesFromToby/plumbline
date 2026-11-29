@@ -23,6 +23,9 @@ this slice, and reading beyond it spends fresh eyes on things you may not act on
   catch, before code stacks on it. Read each test the slice committed and ask: *would this test
   fail if the condition it encodes were violated?* Record `fidelity: ok` or
   `fidelity: weak — [reason]`. A weak test is a finding routed to builder, never a pass.
+- **Read the `**Red:**` marks** (TERMS §3) on this slice's test steps. `**Red:** seen` is evidence the test
+  could fail; weigh it in the fidelity call. A test step with no Red mark, or a `n/a` whose reason
+  doesn't hold up, is a finding.
 - Note any **Deviation** entries the builder logged in this slice — confirm they don't break the
   slice Scope.
 

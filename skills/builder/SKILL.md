@@ -108,8 +108,12 @@ The Done When is the arbiter: if it still passes the same way, you deviated; if 
 - No TODO comments in code — they belong in the blueprint
 - One logical concern per function. If a function grows past ~50 lines, check whether it covers more than one concern. If it does, split it.
 - Tests are build output, not optional. When a step says to write a test, write it and keep it alongside the code it verifies — that committed test is how the spec's automated criteria stay pinned for inspector.
+- **Red before green.** After writing a test, run it *before* writing the code that should make it pass, and confirm it fails for the expected reason (the behavior is missing, not a typo in the test). Record a `**Red:**` mark under the step's checkbox (TERMS §3): `**Red:** seen — [the failure line]`. Then write the code.
+  - If the new test **passes before the code exists**, don't write the code yet. Check whether an earlier step already built this behavior. If one did, record `**Red:** n/a — already built by [slice/step]` and continue. If none did, the test cannot fail as written: that is a **Stuck**.
+  - A test that pins behavior that already exists (brownfield code, or a fix-mode test that is already red) records `**Red:** n/a — [reason]` or `**Red:** seen — [failure line]` as it happened.
+  - Never fake a red run (e.g. by breaking the code on purpose and then restoring it). The red run is evidence the inspector relies on.
 - **Leave no scratch behind.** Anything you create to try something by hand — sample inputs, output dumps, a throwaway script — is debris, not deliverable. Run manual checks in a temp/scratch dir *outside* the project (or delete the files before the slice checkpoint). **Committed tests must create their own fixtures in a temp dir** (e.g. pytest `tmp_path`), never depend on files left in the tree. The only new files that survive a slice are code, committed tests, and fixtures a blueprint step explicitly calls for. At the slice checkpoint, confirm the working tree holds only intended files.
-- Follow language conventions from CLAUDE.md. If none are specified: PEP 8 for Python, standard ESLint rules for JS/TS.
+- Follow the **Style** named in CLAUDE.md; the **Lint** command is its check (see the slice checkpoint).
 
 ---
 
