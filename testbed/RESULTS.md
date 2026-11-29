@@ -4,10 +4,33 @@ One row per trial, newest first. A trial's own reports (run log, spec, blueprint
 
 | Date | Entry | Plumbline | How it ran | Plumbline's own outcome | Grade (fixture rows · edge · corpora) | Notes |
 |---|---|---|---|---|---|---|
+| 2026-11-29 | clean-check (trial 5) | v1.2 code-free blueprint + assumption tags (`a1bd401`) | **real plugin agents** (`plumbline:*`); builder on Sonnet; precise brief | SIGNED OFF: 69/69 criteria, 80 tests, Slice 4 PASS mid-build, Slice 10 swept at final; 14 `seen`, 1 `import only`, 9 `n/a` | **PASS on the stricter grader**: 16/16 · 34/34 · 0 missing, 0 extra on 4 corpora | first code-free blueprint; findings below |
 | 2026-11-29 | clean-check (trial 4) | v1.2 with trial-3 fixes (`7a8cc6b`) | same as trials 1-3 | Phase 3 DRIFTED once (spec contradicted the brief's frontmatter rule); owner chose re-run architect; then SIGNED OFF: 60/60 criteria, 93 tests, 2 mid-slice inspections PASS; 10 `seen`, 10 `n/a`, 0 `import only` | PASS on the grader as first run; **FAIL (1 extra) on the stricter grader** | brief ambiguity, see below |
 | 2026-11-29 | clean-check (trial 3) | v1.2 branch with trial-2 fixes (`8c97409`) | same as trials 1-2 | SIGNED OFF: 51/51 criteria, 60 tests; Slice 2 FAILED once, fixed in 1 cycle, then PASS; 12 `seen`, 5 `n/a — negative test`, 2 `n/a — sabotage step` | **PASS**: 16/16 · 34/34 · 0 missing, 0 extra on 4 corpora (648 findings) | checks the trial-2 fixes; findings below |
 | 2026-11-29 | clean-check (trial 2) | v1.2 branch, finished (`bee802e`) | same as trial 1 | SIGNED OFF: 47/47 criteria, 56 tests, 2 mid-slice inspections (Slices 1 and 3 PASS); 14 `Red: seen`, 1 `n/a` | **PASS**: 16/16 · 34/34 · 0 missing, 0 extra on 4 corpora (648 findings) | C3 check; findings below |
 | 2026-11-29 | clean-check | v1.2 branch (C4 only) | homeowner by hand, workers as separate agents; builder on Sonnet | SIGNED OFF: 49/49 criteria, 85 tests, 1 mid-slice inspection (Slice 4 PASS) | **PASS**: 16/16 · 34/34 · 0 missing, 0 extra on 4 corpora (648 findings) | first trial, baseline before C2/C3. Process findings below. |
+
+## 2026-11-29 clean-check trial 5: the code-free blueprint
+
+Trial folder: `H:/Projects/PlumblineTrials/2026-11-29_clean-check-5`. Three things changed at once, so read the comparison with that in mind: the code-free blueprint, the real plugin agents (each stage has only its shipped tools; foreman has no shell), and the corrected brief.
+
+| | Trials 1-4 | Trial 5 |
+|---|---|---|
+| Blueprint | 483-1,607 lines, near-verbatim code | 537 lines, 0 code blocks (one-line signatures only) |
+| Foreman | ~180-215k tokens, ~12-16 min, twice dry-built the tool | ~138k tokens, ~13 min, could not run code |
+| Builder | copied code; 1-3 min per run | wrote all the code (Sonnet); ~2.5 and ~3.5 min |
+| Whole run (all agents) | ~1.0-1.4M tokens | ~0.64M tokens |
+| Stricter grade | trial 3 PASS; 1, 2, 4 FAIL by 1 | **PASS** |
+
+**What it shows:** an economy builder given exact tests, inputs, expected results and addresses, but no code, wrote a tool that matches the reference on every case, first time. The premise that precise targets (not dictated code) are what make a cheap builder reliable held here. Part of the token saving comes from the real agents' smaller tool sets (scaffold alone went from ~83k to ~30k), so the blueprint change can't take all the credit.
+
+**Assumption tags:** architect tagged 12 of 16 assumptions `[output]` and 4 `[form]`. None of the 12 turned out wrong against the reference this time; the precise brief left less room.
+
+**New findings:**
+1. **The builder reported "no decisions of my own" while making one**: it couldn't see a separator character in the blueprint and assumed U+2028 without logging it. With code-free steps the builder makes more choices, and "how" choices aren't deviations; but a guess about *what* a step asked for is, and it went unlogged. (It also listed three genuine how-choices in its final report, which is the right shape.)
+2. **The final `[inspect]` slice ended with `BUILD_COMPLETE`**, not a mid-slice stop, so its inspection happened at final sign-off as a deferred sweep. That's within the rules (the final slice is always inspected), but it means flagging the final slice `[inspect]` adds nothing.
+3. **A blueprint rule contradicted itself** ("any letter case" in the builder instructions, "case-sensitive" in the guard-test step). Harmless here; foreman's sanity check doesn't look for contradictions between its own lines.
+4. **`n/a` reasons drifted from the TERMS wording** (e.g. "stub already returns model", "guard test proven in Step 2"). The inspector accepted them; the token set may need a `stub` and a `guard` reason.
 
 ## The grader got stricter after trial 4
 
