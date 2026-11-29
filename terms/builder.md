@@ -41,7 +41,7 @@ The spec (`Planning/specs/[feature]_spec.md`) is the source of truth. These stri
 | `[human-required]` | Tag on a Done-when item: only a person can judge it. inspector captures evidence but never grades it. |
 | `## Scope` | Section with a `Does:` line and at least one hard `Does NOT:` line. |
 | `## Feature: [Name]` | One block per feature; every block must carry a `**Done when:**` section. |
-| `## Assumptions` | Low-surprise, cheap-to-change defaults made where a brief was silent. **Non-blocking.** Omitted when none. |
+| `## Assumptions` | Low-surprise, cheap-to-change defaults made where a brief was silent. **Non-blocking.** Omitted when none. Each line starts with `[output]` (a different default would change what the software does or outputs) or `[form]` (build or presentation only). |
 | `## Open Questions` | A genuine fork that could not be safely defaulted. **Blocking** (§6). Omitted when none. |
 
 Every Done-when line carries **exactly one** tag — `[automated]` or `[human-required]`. No untagged criteria.

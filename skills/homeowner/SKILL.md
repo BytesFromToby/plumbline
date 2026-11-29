@@ -335,7 +335,10 @@ End every run — signed off or halted — with a **short summary and the links*
 - **Tests:** [N] tests, [N] passed (from the final inspection).
 - **Inspection issues:** `none` for a clean PASS — otherwise note what wasn't clean: weak-fidelity tests that were fixed, slices that needed fix cycles, or anything still owed.
 - **Human sign-off owed:** the [Z] `[human-required]` items, listed — these are the human's to verify (`none` if zero).
-- **Assumptions to confirm:** the low-surprise defaults architect made (Phase 2 `ASSUMPTIONS`), so the human can override any before relying on the build (`none` if zero).
+- **Assumptions to confirm**, in two lists (`none` if zero):
+  - **Change what it does (`[output]`), confirm these first.** Verbatim. Each one is a reading of the brief that the build now encodes and its tests now pin, so if the reading is wrong, nothing downstream will flag it.
+  - **Form only (`[form]`).** Verbatim, after the first list.
+  An untagged assumption goes in the first list.
 - **Deviations:** [N] logged (`Plumbline/deviations/…`) or none · **Final inspection:** `Plumbline/inspect/Inspect_[feature]_Final_[date]_[HH-MM].md`.
 
 **On `HALTED`, give the resume path instead** (no file list — the deliverable isn't done):

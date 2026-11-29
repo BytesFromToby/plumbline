@@ -105,7 +105,9 @@ You have a written brief and no one to ask. Your job is to expand it into a comp
 1. **Extract what the brief states.** Pull scope, features, inputs/outputs, rules, and any criteria directly given. Use the brief's own terms; for a feature on existing code, read the touched files and use the names already there.
 2. **Cover the same areas as 2c** — scope boundaries, each feature's input/output/rules, edges and errors, constraints. For each area the brief *answers*, write it down. For each area it *leaves open*, go to step 3.
 3. **Assume, document, surface — never silently guess.** When an area is unspecified and you need it to write a buildable spec, take the most conventional, lowest-surprise default, write the spec against it, **and record it under `## Assumptions`** (Step 3) stating what you assumed:
-   > "Auth method unspecified — assumed email+password session, not OAuth. Confirm if wrong."
+   > "`[output]` Auth method unspecified — assumed email+password session, not OAuth. Confirm if wrong."
+
+   Start each assumption with one tag: **`[output]`** when a different default would change what the software does or outputs for some input (a matching rule, an edge case, an error behavior), or **`[form]`** when it changes only how it is built or presented (layout, tooling, naming, file location). When unsure, use `[output]`. Homeowner lists the `[output]` ones first for the human, because those are the ones that can be wrong without any test noticing.
    An **Assumption** is a default that is *low-surprise* **and** *cheap to change if wrong* — the spec is fully buildable against it; it just wants a human's nod. It does **not** block the build.
 4. **A fork that changes the build is an Open Question, not an Assumption.** A genuine either/or the brief doesn't settle that would send the build down a different road (SQLite vs Postgres, sync vs async, a missing core data model) — or any default that would be *expensive to undo* once built on — you must **not** quietly default. Record it under `## Open Questions`. This is the only kind that blocks: the orchestrator halts for a human rather than building the wrong thing.
    - **The test for which bucket:** *if this default turns out wrong, is it a cheap edit or a partial rebuild?* Cheap → Assumption (the build proceeds, the human reviews it after). Rebuild, or it forks the architecture → Open Question (halt first). **When genuinely unsure, treat it as an Open Question** — the cost of a needless halt is a question; the cost of a wrong fork is a rebuild.
@@ -163,7 +165,7 @@ Use this format exactly. Inspector reads the literal `**Done when:**` heading an
 <!-- Autonomous mode: low-surprise, cheap-to-change defaults you made where the brief was silent.
      The spec is built against these; they are non-blocking — listed for a human to confirm/override.
      Remove the section if none (interview mode usually has none). -->
-- [What was unspecified] — assumed [default]. Confirm if wrong.
+- `[output]` or `[form]` [What was unspecified] — assumed [default]. Confirm if wrong.
 
 ## Open Questions
 <!-- A genuine fork you could NOT safely default — answering it changes the build, or a wrong guess
