@@ -1,6 +1,3 @@
-<!-- The CLAUDE.md contract scaffold emits (R4 — 2026-06-10: git from birth, version stamp;
-     supersedes R3 2026-05-25). Fill the [bracketed] bits. -->
-
 # [Project Name]
 
 One line: *what this is and why it exists.* ← from the brief / project name; `architect` refines it if thin.
@@ -14,13 +11,12 @@ Plumbline: v1.2
 - Test: `[pending — architect]`
 - Run/demo: `[pending — architect; must be real, inspector depends on it]`
 - Shell/OS: `[scaffold fills — e.g. PowerShell on Windows]` — write all Test and Run commands in this dialect
-<!-- UI evidence tool: `architect` adds the line `- UI evidence tool: playwright (python)` here only if the spec calls for a browser frontend. -->
 
 ## History
-Mode: **git**   <!-- git (default) | none -->
+Mode: **git**   (git or none)
 
-- **git** (default): history is the git log — `scaffold` ran `git init` at birth, every change ends in a commit, and there is no separate changelog.
-- **none**: no git. History is the dated artifact trail — `Plumbline/decisions/` (the *why*) plus the dated `Plumbline/` reports and the blueprint's checkboxes/stamps (the *what & when*). No manual changelog (an agent forgets it). The trade: a full audit trail, but no per-file diffs.
+- **git**: history is the git log. `scaffold` ran `git init`, every change ends in a commit, and there is no changelog.
+- **none**: history is the dated trail in `Plumbline/` (decisions, reports, blueprint stamps). A full audit trail, without per-file diffs.
 
 *Why* a non-obvious choice was made always goes to `Plumbline/decisions/`, in either mode.
 
@@ -34,13 +30,10 @@ The tree splits in two: `Planning/` is **human intent**, `Plumbline/` is **every
 | `Plumbline/blueprints/` | `foreman`'s per-feature build plans |
 | `Plumbline/decisions/` | Why a non-obvious choice was made (`[feature]_YYYY-MM-DD.md`, append-only) |
 | `Plumbline/` reports | Skill output — `inspect/` (inspector proofs), `deviations/` (builder), `surveys/` (surveyor), `walkthrough/` (logs + recommendations), `homeowner/` (run logs) |
-| `Plumbline/architecture.md` | The as-built system map — written once modules need one |
-
-(Folders are scaffolded empty up front as guide-rails; `Plumbline/architecture.md` is written when modules need a map.)
+| `Plumbline/architecture.md` | The as-built system map, written once modules need one |
 
 ## Specs
-`architect` writes them. The `**Done when:**` format (tagged `[automated]` / `[human-required]`)
-is authoritative in the `architect` skill.
+`architect` writes them. The `**Done when:**` format (tagged `[automated]` / `[human-required]`) is authoritative in the `architect` skill.
 
 ## Change rules
 Every code/data/structure change picks a path. Each path ends by **recording** the change — a commit in `git` mode; in `none` mode the saved files are the record (plus a decision doc when the change is non-obvious).
@@ -62,12 +55,4 @@ Quick Path), no schema/core-logic change, nothing a future reader needs explaine
 - The spec is truth — where code and spec disagree, fix one deliberately.
 
 ## Skills
-`scaffold` (done) → `architect` (spec) → `foreman` → `builder` (code) → `inspector`.
-- **blueprint** (`foreman`) — an ordered build plan built for the AI builder: slices of steps,
-  one concern each; risky slices flagged `[inspect]` for a mid-slice inspector stop.
-- **proof** (`inspector`) — runs the software and captures evidence that each **Done when:**
-  item actually holds; judges whether each committed test could actually fail; stamps PASS/FAIL.
-  "Done" means *shown* to work, not asserted.
-
-When the project grows, graduating it (split specs into per-feature files, extract a reference
-tier, add `Plumbline/architecture.md`) is a manual step for now.
+`scaffold` (done) → `architect` (spec) → `foreman` (blueprint) → `builder` (code) → `inspector` (proof that each **Done when:** item holds, by running it). The Plumbline README explains each.
