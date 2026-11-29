@@ -135,6 +135,8 @@ And it's checked. `tools/audit.py` verifies every skill and agent against the co
 
 **v1.1**: adds brownfield `adopt` and reorganizes generated output under a single `Plumbline/` folder. Each skill carries its version under `metadata:` in its header, and every scaffolded project's `CLAUDE.md` records the version it was born under, so a project can tell when the skills have moved on without it. `audit.py` checks that every version stamp matches the plugin's.
 
+Known issues: [docs/known-issues/](docs/known-issues/). The one on record (spawned worker agents failing, fixed in v1.0.1) is resolved.
+
 ## License
 
 [MIT](LICENSE) © 2026 BytesFromToby

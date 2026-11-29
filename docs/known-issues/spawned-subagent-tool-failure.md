@@ -1,6 +1,7 @@
 # Bug: Plumbline worker agents fail when spawned as subagents (halt after one tool call / empty tool output)
 
 **Status:** Resolved (verified 2026-08-01). `plumbline:scaffold` spawned as a real subagent (Agent tool, no orchestrator) against a fresh throwaway project completed the full skill — 20 tool calls, folder skeleton, `CLAUDE.md`, `.gitignore`, and a real `git init` + commit, all confirmed on disk. No halt-after-one-read, no empty tool output. The v1.0.1 lowercase→capitalized `tools:` casing fix (see below) appears to have been the actual cause; leaving this doc as a record in case it resurfaces on a different model/environment.
+**Re-confirmed 2026-11-29 (v1.2):** `plumbline:surveyor` (Read/Grep/Glob/Write only, no Bash) spawned as a subagent on a copy of `examples/mdtoc` read its skill and contract slice, made 18 tool calls, and wrote a full survey.
 **Reported:** 2026-06-30
 **Affects:** `scaffold`, `architect`, `foreman`, `builder`, `inspector` (all worker agents) when spawned as subagents — e.g. by the `homeowner` orchestrator, or directly via the Agent/Task tool.
 **Does not affect:** the same skills invoked **inline** in the main session via the Skill tool; a **general-purpose** (non-Plumbline) subagent in the same environment.
@@ -37,7 +38,7 @@ Reproduced 2–3× per agent across both.
 
 All six agent frontmatters declared `tools:` with **lowercase** names (`tools: [read, write, bash]`) instead of the canonical capitalized `[Read, Write, Bash, …]`. Claude Code's `tools:` allowlist is case-sensitive, so a *restricted* agent whose names don't match may receive a broken/empty tool set — consistent with the generic agent (no restriction, all tools) being unaffected. v1.0.1 capitalized and right-sized each agent's tools per role.
 
-**Not yet verified:** no spawned Plumbline subagent has been confirmed working *after* pulling v1.0.1 (`claude plugin marketplace update plumbline` + restart).
+**Verified 2026-08-01, re-confirmed 2026-11-29:** spawned Plumbline subagents work after v1.0.1 (see Status above).
 
 ## Leading hypothesis if v1.0.1 does not resolve it
 
