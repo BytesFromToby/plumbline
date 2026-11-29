@@ -180,6 +180,7 @@ Re-read the blueprint against the spec. Verify:
 - Every `[automated]` Done-when item has a step that writes a committed test encoding it, placed before the step that implements the behavior, with the expected failure in its Done When
 - Every `[human-required]` Done-when item is covered by the final verification step (inspector captures evidence)
 - No step invents behaviour not in the spec
+- **A new blueprint carries no marks.** Every step reads `- [ ] Complete`, there are no `**Red:**`, `**Deviation:**` or `**Fix:**` marks, no inspector stamps, and `Fully inspected` is unticked. Those marks are builder's and inspector's record of what happened (TERMS §3); a planner writing them forges the audit. (On regeneration, existing marks are kept as Step 3 says; you still add none.)
 - **At least one slice is `[inspect]`-flagged** — from the risk criteria, or the `(floor)` flag when none qualified. A multi-slice blueprint with zero flags means the minimum-inspection floor was skipped; add it before handing off. (A single-slice blueprint is exempt — its final sign-off is the check.)
 - **If split into parts:** slice numbering is continuous across files, each part holds ≤10 slices, every non-last part ends on a checkpoint naming the next part, and only the last part carries the final spec-verification slice
 

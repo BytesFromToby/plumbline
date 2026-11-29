@@ -49,7 +49,7 @@ Before anything else, read your slice of the Plumbline contract at **`${CLAUDE_P
 
 Work through the assigned slice steps in order. For each step:
 
-1. Implement exactly what **Build** says. Use the names in the blueprint exactly — do not invent synonyms.
+1. Implement exactly what **Build** says. Use the names in the blueprint exactly — do not invent synonyms. Build only the step in front of you: even when a later step's code is in view and would touch the same file, write it when you reach that step. A later step done early is reading ahead (an invariant break), not a deviation.
 2. Spec check: does what you just built *contradict* the spec — wrong behavior, wrong names, wrong outcome? A gap that belongs to a later slice is fine; a contradiction is not. If it contradicts, stop (see Stuck rules) — do not "fix" it yourself.
 3. Run the **Test** command. Capture the output.
 4. Confirm the **Done When** condition is met against the actual output. If it isn't met, see stuck rules below.
