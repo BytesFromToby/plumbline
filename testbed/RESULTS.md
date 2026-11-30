@@ -26,7 +26,7 @@ Trial folder: `H:/Projects/PlumblineTrials/2026-11-29_clean-check-5`. Three thin
 
 **Assumption tags:** architect tagged 12 of 16 assumptions `[output]` and 4 `[form]`. None of the 12 turned out wrong against the reference this time; the precise brief left less room.
 
-**New findings:**
+**New findings** (all four fixed on `v1.2` 2026-11-30, one commit; not yet re-run in a trial):
 1. **The builder reported "no decisions of my own" while making one**: it couldn't see a separator character in the blueprint and assumed U+2028 without logging it. With code-free steps the builder makes more choices, and "how" choices aren't deviations; but a guess about *what* a step asked for is, and it went unlogged. (It also listed three genuine how-choices in its final report, which is the right shape.)
 2. **The final `[inspect]` slice ended with `BUILD_COMPLETE`**, not a mid-slice stop, so its inspection happened at final sign-off as a deferred sweep. That's within the rules (the final slice is always inspected), but it means flagging the final slice `[inspect]` adds nothing.
 3. **A blueprint rule contradicted itself** ("any letter case" in the builder instructions, "case-sensitive" in the guard-test step). Harmless here; foreman's sanity check doesn't look for contradictions between its own lines.
