@@ -54,7 +54,7 @@ Work through the assigned slice steps in order. For each step:
 3. Run the **Test** command. Capture the output.
 4. Confirm the **Done When** condition is met against the actual output. If it isn't met, see stuck rules below.
 5. Check off the step: `[ ]` → `[x]`
-6. If you did anything differently than the step said, note it in a **Deviation** line under the checkbox before moving on.
+6. If you did anything differently than the step said, note it in a **Deviation** line under the checkbox before moving on. That includes a **guess about what the step asks**: if part of a step is unreadable, missing or open to two readings (a character you can't make out, a value it doesn't give) and you pick one, log the reading you chose. How you write the code is yours and needs no note; what the step meant is the blueprint's, so a guess about it is a Deviation.
 
 Do not read ahead into the next slice. Do not execute steps from another slice.
 
@@ -110,6 +110,7 @@ The Done When is the arbiter: if it still passes the same way, you deviated; if 
 - Tests are build output, not optional. When a step says to write a test, write it and keep it alongside the code it verifies — that committed test is how the spec's automated criteria stay pinned for inspector.
 - **Red before green.** After writing a test, run it *before* writing the code that should make it pass, and confirm it fails for the expected reason (the behavior is missing, not a typo in the test). Record a `**Red:**` mark under the step's checkbox (TERMS §3): `**Red:** seen — [the failure line]`. Then write the code.
   - If the new test **passes before the code exists**, don't write the code yet. Check whether an earlier step already built this behavior. If one did, record `**Red:** n/a — already built by [slice/step]` and continue. If none did, the test cannot fail as written: that is a **Stuck**.
+  - Other `n/a` reasons, in these words: `n/a — stub: [why the stub already satisfies it]` when a planned stub makes the test pass early, and `n/a — guard test: proven by sabotage in [step]` for a guard test whose red comes from a later sabotage step.
   - Exception, **negative tests**: a test that asserts something is *not* reported, not allowed or not written ("gives no finding", "is skipped", "no file is created") passes before any code exists, because there is nothing yet that could over-report. That is expected. Name each one on its own mark under the step: `**Red:** n/a — negative test: [test name, test name]`. The inspector proves these can fail by breaking a copy of the code; don't do that yourself.
   - A test that pins behavior that already exists (brownfield code, or a fix-mode test that is already red) records `**Red:** n/a — [reason]` or `**Red:** seen — [failure line]` as it happened.
   - **Import-only red.** If the red run fails only because the code under test doesn't exist yet (`ModuleNotFoundError`, `ImportError`, or a missing function or attribute), record `**Red:** import only — [failure line]` instead of `seen`. It shows the test calls the code, not that its assertions catch wrong behavior; inspector treats it like `n/a`.
