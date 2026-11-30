@@ -133,7 +133,17 @@ And it's checked. `tools/audit.py` verifies every skill and agent against the co
 
 ## Version
 
-**v1.1**: adds brownfield `adopt` and reorganizes generated output under a single `Plumbline/` folder. Each skill carries its version under `metadata:` in its header, and every scaffolded project's `CLAUDE.md` records the version it was born under, so a project can tell when the skills have moved on without it. `audit.py` checks that every version stamp matches the plugin's.
+**v1.2**:
+- **Acceptance-test-driven, by name.** Every committed test is run before its code and seen failing (a `Red:` mark in the blueprint). A test that can't fail first, such as one that checks nothing is reported, gets inspector's break-the-code check: break a scratch copy of the code and the test must go red.
+- **A blueprint without code.** `foreman` hands the builder exact tests, inputs, expected results and addresses; the builder writes the code. In the testbed this matched the reference on every case at about half the tokens of the code-carrying blueprint.
+- **Style lives in each project's contract.** `CLAUDE.md` names a style and a lint command, and a tool enforces it.
+- **Skill headers follow the open [Agent Skills standard](https://agentskills.io/specification)**, and one version stamp runs through the plugin, `TERMS.md`, the contract and every skill.
+- **A testbed** ([testbed/](testbed/README.md)): briefs Plumbline builds from, each graded by a grader the build never sees, against a reference implementation. Five trials and what each one changed are in [testbed/RESULTS.md](testbed/RESULTS.md).
+- Smaller: status lines for `scaffold` and `adopt`, report times read from the clock, assumptions tagged `[output]` or `[form]` with the output-changing ones listed first, and a root [AGENTS.md](AGENTS.md) for agents working on Plumbline itself.
+
+**v1.1**: brownfield `adopt`, and generated output under a single `Plumbline/` folder.
+
+Every scaffolded project's `CLAUDE.md` records the Plumbline version it was born under, so a project can tell when the skills have moved on without it.
 
 Known issues: [docs/known-issues/](docs/known-issues/). The one on record (spawned worker agents failing, fixed in v1.0.1) is resolved.
 
