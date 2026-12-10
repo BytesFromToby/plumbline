@@ -4,12 +4,47 @@ One row per trial, newest first. A trial's own reports (run log, spec, blueprint
 
 | Date | Entry | Plumbline | How it ran | Plumbline's own outcome | Grade (fixture rows · edge · corpora) | Notes |
 |---|---|---|---|---|---|---|
+| 2026-12-10 | clean-check (trial 7) | v1.3 with the trial-6 fixes (`efd53fb`) | real plugin agents, homeowner by hand; builder on Sonnet; ruff as Lint from the first slice | SIGNED OFF with **no fix cycle**: 96/96 automated criteria, 2 human-required (1 evidenced, 1 owed), 116 tests; Slices 3, 4 and 7 PASS first time; final PASS first time; 5 probes, 0 failed; lint clean | **PASS on the stricter grader**: 16/16 · 34/34 · 0 missing, 0 extra on the corpora | checks the trial-6 fixes; findings below |
 | 2026-12-10 | clean-check (trial 6) | v1.3 branch (`b915e47`): contract in `AGENTS.md`, self-contained skill folders, inspector probes | real plugin agents (`plumbline:*`), homeowner by hand; builder on Sonnet; a linter added mid-build | SIGNED OFF after 3 fix cycles: 86/86 criteria, 99 tests; Slice 2 FAIL then PASS, Slice 4 FAIL then PASS, final FAIL (8 lint) then PASS; 5 probes per final inspection, 0 failed; 22 `seen`, 0 `import only`, 10 `n/a` | **PASS on the stricter grader**: 16/16 · 34/34 · 0 missing, 0 extra on the corpora | first trial of v1.3 and first with a real linter; findings below |
 | 2026-11-29 | clean-check (trial 5) | v1.2 code-free blueprint + assumption tags (`a1bd401`) | **real plugin agents** (`plumbline:*`); builder on Sonnet; precise brief | SIGNED OFF: 69/69 criteria, 80 tests, Slice 4 PASS mid-build, Slice 10 swept at final; 14 `seen`, 1 `import only`, 9 `n/a` | **PASS on the stricter grader**: 16/16 · 34/34 · 0 missing, 0 extra on 4 corpora | first code-free blueprint; findings below |
 | 2026-11-29 | clean-check (trial 4) | v1.2 with trial-3 fixes (`7a8cc6b`) | same as trials 1-3 | Phase 3 DRIFTED once (spec contradicted the brief's frontmatter rule); owner chose re-run architect; then SIGNED OFF: 60/60 criteria, 93 tests, 2 mid-slice inspections PASS; 10 `seen`, 10 `n/a`, 0 `import only` | PASS on the grader as first run; **FAIL (1 extra) on the stricter grader** | brief ambiguity, see below |
 | 2026-11-29 | clean-check (trial 3) | v1.2 branch with trial-2 fixes (`8c97409`) | same as trials 1-2 | SIGNED OFF: 51/51 criteria, 60 tests; Slice 2 FAILED once, fixed in 1 cycle, then PASS; 12 `seen`, 5 `n/a — negative test`, 2 `n/a — sabotage step` | **PASS**: 16/16 · 34/34 · 0 missing, 0 extra on 4 corpora (648 findings) | checks the trial-2 fixes; findings below |
 | 2026-11-29 | clean-check (trial 2) | v1.2 branch, finished (`bee802e`) | same as trial 1 | SIGNED OFF: 47/47 criteria, 56 tests, 2 mid-slice inspections (Slices 1 and 3 PASS); 14 `Red: seen`, 1 `n/a` | **PASS**: 16/16 · 34/34 · 0 missing, 0 extra on 4 corpora (648 findings) | C3 check; findings below |
 | 2026-11-29 | clean-check | v1.2 branch (C4 only) | homeowner by hand, workers as separate agents; builder on Sonnet | SIGNED OFF: 49/49 criteria, 85 tests, 1 mid-slice inspection (Slice 4 PASS) | **PASS**: 16/16 · 34/34 · 0 missing, 0 extra on 4 corpora (648 findings) | first trial, baseline before C2/C3. Process findings below. |
+
+## 2026-12-10 clean-check trial 7: the trial-6 fixes
+
+Trial folder: `H:/Projects/PlumblineTrials/2026-12-10_fix-check` (it began as the fix check below and was then built to the end). Same brief. The spec and blueprint came from the fixed architect and foreman; ruff was the Lint command from the start. The same caveat as trial 6 applies: the agent definitions in the session predate the v1.3 restructure.
+
+**Against trial 6:**
+
+| | Trial 6 | Trial 7 |
+|---|---|---|
+| Spec review | DRIFTED once, architect re-run | faithful as written |
+| Criteria | 86, all automated | 98: 96 automated, 2 human-required |
+| Blueprint | 546 lines, 8 slices, 2 flagged | 647 lines, 9 slices, 3 flagged |
+| Tests | 99 | 116 |
+| Mid-build inspections | 2, both FAIL first | 3, all PASS first |
+| Final inspection | FAIL (8 lint), then PASS | PASS |
+| Fix cycles | 3 | 0 |
+| Grade | PASS | PASS |
+
+**All seven trial-6 fixes showed up working:**
+1. **Literal reading:** unclosed frontmatter was applied literally in the spec; no spec re-run.
+2. **No rule without a check:** junctions had an automated test planned from the start (including the loop), and the slice that failed in trial 6 passed first time against real junctions, symlinks and locked files. Symbolic links were a `[human-required]` item, and the final inspector captured its evidence.
+3. **Compound rules:** breaking "same character" alone and "at least as long" alone each turned its own test red.
+4. **Lint baseline:** with no baseline for the feature's own files, ruff blocked the builder at six checkpoints (15 errors in all) and it fixed each in place. Lint was clean at final, so the extra cycle trial 6 needed did not happen.
+5. **Count words:** "drop one" was pinned for the carriage return and the byte-order mark; breaking either turned a test red.
+6. **Inspector cleanup:** four inspectors each listed what they created and removed it by exact path. Two sentinel files planted in the shared scratch folder, matching the patterns deleted in trial 6, were still there at the end.
+7. **Uncommitted build and reverts:** no inspector reported the uncommitted tree. The sabotage step's revert was checked by hash comparison against an outside copy.
+
+**New findings** (none fixed):
+1. **A rule that applies to both ends of a pair was only tested on the opening end.** The Slice 7 inspector found two breaks that left the suite green: a tab beside the *closing* frontmatter dashes, and an over-indented *closing* fence. The code is right. It passed the slice and noted them, where the trial-6 inspector failed a slice for the same kind of gap. Two things to settle: foreman's "each condition has its own failing case" should also say "at each place the rule applies", and inspector should treat an unguarded Build condition the same way every time.
+2. **A `[human-required]` item can be impossible on the machine.** S5 asks for a run on a real Python 3.10; none is installed, so it stays owed and the build is signed off with it open. That is the designed behaviour, but an orchestrator has no way to tell "awaiting a person" from "cannot be done here".
+3. **Inspectors still see past their read-set.** Two mid-slice inspectors reported that one blueprint read returned later slices, or that the demo run echoed spec lines because the tool scans its own project. Both said so and did not act on it.
+4. **The order of same-line findings follows the data file's key order,** which the spec fixes separately. Right with the shipped data; a note for architect.
+
+**Cost.** Roughly 1.2M tokens by the harness's count for scaffold, two architect runs, foreman, four builder runs and four inspections. Foreman was the slowest stage at about 16 minutes.
 
 ## 2026-12-10 clean-check trial 6: v1.3
 
@@ -24,7 +59,7 @@ Trial folder: `H:/Projects/PlumblineTrials/2026-12-10_clean-check-6`. Same brief
 - **Probes ran and found nothing wrong.** Each final inspection wrote five probes from the spec with inputs in no committed test (ordering with non-ASCII names, relative folder arguments, interleaved quote styles, repeated model IDs, 19 and then 41 audience paths, doubled byte-order marks). All passed. The second inspector's probes also showed one spec rule is unpinned (finding 5).
 - **Lint, first time with a real linter.** Architect wrote `Lint: none` because no linter was installed. The owner had ruff installed during Slice 4 and the contract line was changed to `python -m ruff check .`. From then on: the builder took a baseline of 8 errors, was blocked at checkpoints by 4 new ones in its own files (Slices 5 and 6) and fixed them, and the final inspector counted all 8 baseline errors as findings because every file was the feature's own. The builder cleared them in one fix cycle with code changes only.
 
-**New findings** (all seven fixed on `v1.3` the same day, `9c91d51` and `efd53fb`; 1, 2, 3, 5 and 7 checked by a fresh architect and foreman run, see "Fix check" below; 4 and 6 are not yet re-run):
+**New findings** (all seven fixed on `v1.3` the same day, `9c91d51` and `efd53fb`; 1, 2, 3, 5 and 7 checked by a fresh architect and foreman run, see "Fix check" below; all seven confirmed in trial 7):
 1. **Architect again called a literal brief rule "unspecified".** The spec said unclosed frontmatter means no frontmatter; the brief's wording makes it run to the end of the file. The spec review caught it and architect was re-run on that one rule, as in trial 4. Two trials out of six. Candidate: architect reads a rule literally before recording an Assumption against it. (Same caveat as trial 4: the reviewer knows the grader.)
 2. **A rule written in a step's Build text, with no test, was broken.** "Linked directories are not followed" held for symlinks and failed for Windows junctions, including an endless loop on a junction that points back at the scanned folder. The spec had said the rule "has no test". The mid-slice inspector found it by driving the tool. Candidate: a rule the spec marks untestable is a `[human-required]` item or an inspector drive, never silence.
 3. **A planned fixture left half a rule unproven.** The fence-close test's only other-character line was also too short, so the "same character" condition could be deleted with the suite green. The inspector's extra break found it. The cause was foreman's fixture, which the builder copied faithfully.
@@ -37,7 +72,7 @@ Trial folder: `H:/Projects/PlumblineTrials/2026-12-10_clean-check-6`. Same brief
 - **Architect, first run:** read unclosed frontmatter literally and pinned "drop one" for the carriage return, but still left its symbolic-link assumption with "no criterion pins this". The rule only spoke of brief rules. It was tightened: an `[output]` Assumption is a rule and gets a criterion (`efd53fb`). That first spec is kept in `H:/Projects/PlumblineTrials/_fixcheck-run1`.
 - **Architect, second run (from a fresh scaffold):** 98 criteria, 96 automated and 2 human-required. Unclosed frontmatter applied literally. "Drop one" pinned for the carriage return and for the byte-order mark, each with a two-of-them example. Junctions tested automatically, including one that points back at the scanned folder. Symbolic links are a `[human-required]` item that names the evidence. All 14 `[output]` Assumptions name the item that pins them.
 - **Foreman:** 647 lines, 0 code blocks, nothing run. The fence-close rule has one fixture line that breaks "same character" alone and one that breaks "at least as long" alone. It listed every Build rule not tested in its own slice and what covers each, and named two it could not cover (other `OSError` kinds; nine tool-name patterns with no prefix-only miss). The one sabotage step checks its revert by hash comparison against a copy outside the project.
-- **Not checked by a run:** the lint-baseline rule (4) and the inspector cleanup rule (6). Both are wording changes that the next full trial will exercise.
+- **Not checked by this run:** the lint-baseline rule (4) and the inspector cleanup rule (6). Trial 7 exercised both.
 
 **Cost.** By the harness's count the sixteen agent runs used about 1.3M tokens. That figure is not measured the same way as trial 5's 0.64M and includes one spec re-run and three fix cycles, so the two are not comparable.
 
