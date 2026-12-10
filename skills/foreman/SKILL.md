@@ -2,9 +2,9 @@
 name: foreman
 description: Reads the spec and produces the blueprint — a step-by-step execution plan for the builder, with a committed test planned for every automated Done-when item. Run after architect, before builder.
 license: MIT
-compatibility: Claude Code, installed as the plumbline plugin.
+compatibility: Any agent host that reads Agent Skills and can read and write files; tested in Claude Code, where it ships in the plumbline plugin.
 metadata:
-  version: "1.2"
+  version: "1.3"
 ---
 
 ## Contract terms — read first
@@ -183,6 +183,7 @@ Re-read the blueprint against the spec. Verify:
 - Every `[automated]` Done-when item has a step that writes a committed test encoding it, placed before the step that implements the behavior, with the expected failure in its Done When
 - Every `[human-required]` Done-when item is covered by the final verification step (inspector captures evidence)
 - No step invents behaviour not in the spec
+- **The plan is checked by reading, never by building.** Don't write or run the tool, or a scratch copy of it, to test your plan: that is builder's job done early, and it doubles the cost of the build. A hazard you could only confirm by running code goes into the blueprint as a note on the step that will meet it.
 - **No rule is stated two ways.** A rule that appears in more than one place (the builder instructions and a step, or two steps) uses the same wording each time; if two lines could be read differently ("any letter case" here, "case-sensitive" there), fix one before handing off.
 - **No step carries implementation code**: no function bodies or code blocks for the builder to copy. One-line signatures, literal test inputs and expected outputs are fine.
 - **A new blueprint carries no marks.** Every step reads `- [ ] Complete`, there are no `**Red:**`, `**Deviation:**` or `**Fix:**` marks, no inspector stamps, and `Fully inspected` is unticked. Those marks are builder's and inspector's record of what happened (TERMS §3); a planner writing them forges the audit. (On regeneration, existing marks are kept as Step 3 says; you still add none.)

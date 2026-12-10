@@ -2,9 +2,9 @@
 name: surveyor
 description: Static check of code against the spec — finds drift, unbuilt features, undocumented code, and automated Done-when items with no backing test. Reads and compares; never runs the software. Run before a feature, after a refactor, or when spec and code feel out of step.
 license: MIT
-compatibility: Claude Code, installed as the plumbline plugin. Reads only; runs nothing.
+compatibility: Any agent host that reads Agent Skills and can read and write files; tested in Claude Code, where it ships in the plumbline plugin. Reads only; runs nothing.
 metadata:
-  version: "1.2"
+  version: "1.3"
 ---
 
 ## Contract terms — read first
@@ -92,7 +92,7 @@ For each finding, decide the recommendation — exactly one of:
 
 ## Step 5 — Write the survey
 
-Write the report to `Plumbline/surveys/Survey_YYYY-MM-DD_HH-MM.md` (create `Plumbline/surveys/` if it doesn't exist). If the survey was scoped to a single feature, name it `Survey_[feature]_YYYY-MM-DD_HH-MM.md`. The `HH-MM` makes each run a distinct, time-ordered record — runs never overwrite. You have no shell, so use the date and time your caller passed you; with none given, write `00-00` for the time and say so at the top of the report (TERMS §8). Never invent a time.
+Write the report to `Plumbline/surveys/Survey_YYYY-MM-DD_HH-MM.md` (create `Plumbline/surveys/` if it doesn't exist). If the survey was scoped to a single feature, name it `Survey_[feature]_YYYY-MM-DD_HH-MM.md`. The `HH-MM` makes each run a distinct, time-ordered record — runs never overwrite. You have no shell, so use the date and time your caller passed you; with none given, write `00-00` for the time and say so at the top of the report (TERMS §8). If a report with that name already exists, raise the minutes (`00-01`, `00-02`, …) until the name is free, so a run without a clock still never overwrites an earlier one. Never invent a time.
 
 **Always write the file, even when clean** — a dated "no drift" record is the point. Drop any finding section that has no entries (mirrors inspector dropping empty sections).
 

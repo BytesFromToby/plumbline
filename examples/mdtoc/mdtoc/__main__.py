@@ -23,18 +23,25 @@ def main() -> int:
     args = parser.parse_args()
 
     try:
-        with open(args.file, encoding="utf-8") as f:
-            text = f.read()
+        # newline="" keeps the file's own line endings instead of translating them.
+        with open(args.file, encoding="utf-8", newline="") as f:
+            raw = f.read()
     except OSError as exc:
         print(f"mdtoc: cannot read {args.file}: {exc}", file=sys.stderr)
         return 1
+
+    # Work in "\n" throughout, then write back in the ending the file came with.
+    crlf = "\r\n" in raw
+    text = raw.replace("\r\n", "\n")
 
     toc = render_toc(extract_headings(text))
 
     if args.insert:
         new_text = insert_toc(text, toc)
         try:
-            with open(args.file, "w", encoding="utf-8") as f:
+            if crlf:
+                new_text = new_text.replace("\n", "\r\n")
+            with open(args.file, "w", encoding="utf-8", newline="") as f:
                 f.write(new_text)
         except OSError as exc:
             print(f"mdtoc: cannot write {args.file}: {exc}", file=sys.stderr)

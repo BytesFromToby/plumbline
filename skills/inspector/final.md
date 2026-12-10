@@ -54,7 +54,30 @@ For each `[automated]` item:
   too vague to judge mechanically, that is a **defect in the criterion** (it was never
   observable) — report it back as such; do not silently downgrade it to `needs-human`.
 
-## Step 3b — Run Lint
+## Step 3b — Probe with inputs the tests never used
+
+The builder wrote both the code and its tests, from the same blueprint. A committed test proves
+the cases it names; a probe checks a case nobody planned for. Probes are yours alone: written
+now, after the build, from the spec text and nothing else.
+
+- **Pick the criteria.** Up to five `[automated]` items (all of them when there are five or
+  fewer). Prefer an item that states a general rule while its backing test checks one example,
+  and any item whose fidelity you judged close to weak.
+- **Write one probe each.** Choose an input or case that appears in **no** committed test, and
+  work out the expected result from the spec alone before you run anything. Stay inside the
+  spec: a case the spec doesn't decide is not a probe.
+- **Run it against the built software** (the run/demo command or the invocation the item
+  implies). A probe that needs files makes them in a scratch folder outside the project. Probes
+  are not added to the test suite and nothing in the project changes.
+- **Judge it.** Observed equals expected → the probe passed. Observed differs → the criterion
+  is **not met** for that case: the item is a `FAIL`, routed to builder with the probe as the
+  failing case (builder pins it with a committed test in fix mode). If, on running it, you find
+  the spec can honestly be read two ways for that case, it is not a failure: record it as a
+  spec gap for **architect** and count nothing.
+- Record every probe in the report's **Probes** table. When the feature has no `[automated]`
+  items, write "no probes: no automated criteria" there.
+
+## Step 3c — Run Lint
 
 Run the **Lint** command from the project contract once over the project (skip it when Lint is `none`,
 and say so in the report). A lint failure in a file this feature added or changed is a finding,
@@ -96,12 +119,17 @@ Date: YYYY-MM-DD
 Run/demo command: `...`
 Lint: `...` → clean | [N] findings in files this feature touched | skipped (Lint: none)
 
-Summary: [X] passed · [Y] failed · [Z] need human sign-off
+Summary: [X] passed · [Y] failed · [Z] need human sign-off · probes: [P] run, [Q] failed
 
 ## Results
 | Criterion | Status | Fidelity | Evidence |
 |-----------|--------|----------|----------|
 | [item text] | PASS / FAIL / needs-human | ok / weak — [reason] / n/a | command + key output (or path under Plumbline/inspect/) |
+
+## Probes
+| Criterion | Input or case (in no committed test) | Expected, from the spec | Observed | Result |
+|-----------|--------------------------------------|-------------------------|----------|--------|
+| [item text] | [the case] | [x] | [y] | pass / FAIL / spec gap |
 
 ## Deviations noted
 | Step | Deviation | Impact |

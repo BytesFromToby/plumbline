@@ -15,6 +15,15 @@ claude plugin install plumbline@plumbline
 
 Restart Claude Code. The skills (`scaffold`, `adopt`, `architect`, `foreman`, `builder`, `inspector`, `surveyor`, `walkthrough`, `homeowner`) and their worker agents are then available.
 
+### Other hosts
+
+Plumbline is tested in Claude Code only. The seven worker skills (`scaffold`, `adopt`, `architect`, `foreman`, `builder`, `inspector`, `surveyor`) follow the [Agent Skills standard](https://agentskills.io/specification) and carry everything they read inside their own folder, so a host that reads Agent Skills can run them by hand, one stage at a time:
+
+1. Copy the folders under `skills/` into the place your host looks for skills (for example `.agents/skills/` in a project).
+2. Run the stages yourself, in order, as in "Running by hand" below. Use a fresh session for `inspector` so it has not seen the build.
+
+What does not carry over: `homeowner` and `walkthrough` start the plugin's worker agents as subagents, and the files in `agents/` are in Claude Code's subagent format. On another host you are the orchestrator.
+
 ---
 
 ## Quickstart
@@ -28,7 +37,7 @@ scaffold ─▶ architect ─▶ foreman ─▶ builder ─▶ inspector
  (once)      (spec)       (blueprint)  (code)     (proof)
 ```
 
-1. **`scaffold`**: bootstraps the empty project: the folder skeleton, a `CLAUDE.md` contract, and `git init`. Run once.
+1. **`scaffold`**: bootstraps the empty project: the folder skeleton, the project contract (`AGENTS.md` by default), and `git init`. Run once.
 2. **`architect`**: writes the spec by interviewing you, and fills the contract's Stack/Commands.
 3. **`foreman`**: turns the spec into a blueprint (ordered slices, a planned test per criterion).
 4. **`builder`**: writes the code and the committed tests, one slice at a time.
@@ -78,7 +87,7 @@ Whatever the level, **the final sign-off is always inspected**, and no `[inspect
 
 **`Planning/` = human intent (specs + reference) · `Plumbline/` = everything the workflow generates.** Code lives wherever the stack puts it, outside both.
 
-The canonical list is `TERMS.md` §8; this table and each project's `CLAUDE.md` follow it.
+The canonical list is `TERMS.md` §8; this table and each project's contract follow it.
 
 | Path | Holds |
 |------|-------|
@@ -97,9 +106,9 @@ The canonical list is `TERMS.md` §8; this table and each project's `CLAUDE.md` 
 
 ---
 
-## The CLAUDE.md contract
+## The project contract
 
-`scaffold`/`adopt` write a single `CLAUDE.md` into each project, the per-project contract every skill reads. It carries:
+`scaffold`/`adopt` write one contract file into each project, the per-project contract every skill reads. By default it is `AGENTS.md`, the file most agent hosts load on their own, with a `CLAUDE.md` beside it holding the single line `@AGENTS.md` so Claude Code loads the same file. It carries:
 
 - **Identity**: one line on what the project is.
 - **Stack + Commands**: the test command and run/demo command (must be *real*; `inspector` depends on it), plus a `UI evidence tool` line for web stacks. On a fresh `scaffold` these are `[pending — architect]` until `architect` fills them with the first spec; `adopt` fills them from the existing project up front.
@@ -111,13 +120,15 @@ The canonical list is `TERMS.md` §8; this table and each project's `CLAUDE.md` 
 
 The spec *format* isn't copied into the contract; it's authoritative in `architect`, so there's no separate template to drift.
 
-**The contract can live in another file.** If a project's `CLAUDE.md` holds only one import line, such as `@CONTEXT.md` or `@AGENTS.md`, the file it names is the contract: every skill reads it there and writes there, and the pointer is left alone. `scaffold` and `adopt` write the contract straight into `CLAUDE.md` unless you, or a workspace rule already loaded in the session, name another file. Then they write the contract into that file and `CLAUDE.md` as the one-line pointer (`TERMS.md` §8 and §10).
+**Which file is the contract.** The skills find it by one rule (`TERMS.md` §8): if `CLAUDE.md` holds only one import line, such as `@AGENTS.md` or `@CONTEXT.md`, the contract is the file it names; else `CLAUDE.md` itself when it carries the `Plumbline:` stamp (a project built under v1.2 or older); else `AGENTS.md`. A pointer file is never edited.
+
+**Which file scaffold and adopt write.** A root instruction file that already exists is kept, and the contract's missing sections are appended to it. Otherwise the contract goes into the file you, or a workspace rule already loaded in the session, name for project instructions. With neither, it is `AGENTS.md` (`TERMS.md` §10).
 
 ---
 
 ## Change rules: the order of operations
 
-The sequence for any *single* change isn't a skill you invoke; it lives as the **Change rules** in each project's `CLAUDE.md`, and every skill reads the same doctrine:
+The sequence for any *single* change isn't a skill you invoke; it lives as the **Change rules** in each project's contract, and every skill reads the same doctrine:
 
 - **Quick Path**: no files added/removed/renamed (new *test* files excepted), no schema/core-logic change: edit → run tests → commit.
 - **Full Path** (everything else): update the spec → edit code → run tests → run `inspector` if tracked by a blueprint → update the folder map if files moved → write a decision doc if the choice was non-obvious → commit.
@@ -130,7 +141,7 @@ Plumbline audits its own contract. From the plugin repo:
 
 ```bash
 python tools/audit.py                # verify skills/agents conform to TERMS.md (CI-friendly; exit 1 on findings)
-python tools/audit.py --write-terms  # regenerate the terms/ slices from TERMS.md, then verify
+python tools/audit.py --write-terms  # regenerate each skill's references/terms.md from TERMS.md, then verify
 ```
 
 Run `--write-terms` after any edit to `TERMS.md` and commit the regenerated slices. Plain `audit.py` (as CI runs it) only verifies, never writes. `tools/auditor.md` is the semantic-pass runbook for the producer/consumer agreements a script can't judge.
@@ -143,12 +154,12 @@ Run `--write-terms` after any edit to `TERMS.md` and commit the regenerated slic
 plumbline/
 ├── .claude-plugin/plugin.json   # plugin manifest
 ├── skills/        # the 9 skills (scaffold · adopt · architect · foreman · builder ·
-│                  #   inspector · surveyor · walkthrough · homeowner)
+│                  #   inspector · surveyor · walkthrough · homeowner); each folder holds its
+│                  #   SKILL.md and references/terms.md, its generated slice of TERMS.md
 ├── agents/        # thin worker subagents that delegate to the skills
 ├── TERMS.md       # the cross-skill contract: source of truth, audience-tagged per section
-├── terms/         # generated per-skill slices of TERMS.md, what each skill reads at runtime
 ├── tools/
-│   ├── audit.py   # deterministic contract audit + terms/ slice generator (run in CI)
+│   ├── audit.py   # deterministic contract audit + slice generator (run in CI)
 │   ├── auditor.md # the semantic-pass runbook
 │   └── README.md  # how the audit system works (portable to other projects)
 ├── testbed/      # briefs Plumbline builds from, each with a hidden grader; RESULTS.md

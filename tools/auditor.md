@@ -8,14 +8,14 @@ after changing any skill, agent, or `TERMS.md`, and before a release.
 ## Step 1: Mechanical pass (must be green first)
 
 Run `python tools/audit.py`. It checks frontmatter validity, each skill's
-`${CLAUDE_PLUGIN_ROOT}/terms/<skill>.md` load-line, `${CLAUDE_PLUGIN_ROOT}` reference
-resolvability, skill-name resolution, and that the generated `terms/` slices are fresh against
+`references/terms.md` load-line, reference resolvability, that no skill file uses
+`${CLAUDE_PLUGIN_ROOT}`, skill-name resolution, and that the generated slices are fresh against
 `TERMS.md`. Exit 0 = clean. Fix every finding before going on; they are unambiguous, so there is
 nothing to judge.
 
 **After any edit to `TERMS.md`** (content or an `<!-- audience: ... -->` line), regenerate the
 runtime slices with `python tools/audit.py --write-terms` and commit them with the change. The
-audit stays red until you do. Never edit a `terms/*.md` slice by hand; they are generated output.
+audit stays red until you do. Never edit a `references/terms.md` slice by hand; they are generated output.
 
 ## Step 2: Semantic pass (judgment, against TERMS as the oracle)
 

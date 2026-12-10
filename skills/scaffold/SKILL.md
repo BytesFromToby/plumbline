@@ -2,9 +2,9 @@
 name: scaffold
 description: Bootstrap a greenfield project — git init, the full convention folder skeleton, and the project contract (AGENTS.md by default). Lays structure only and makes no design decisions; the stack and commands are left as pending fields for architect to fill. Run once at the start.
 license: MIT
-compatibility: Claude Code, installed as the plumbline plugin. Uses git unless the project sets History mode to none.
+compatibility: Any agent host that reads Agent Skills and has a shell; tested in Claude Code, where it ships in the plumbline plugin. Uses git unless the project sets History mode to none.
 metadata:
-  version: "1.2"
+  version: "1.3"
 ---
 
 ## Contract terms — read first

@@ -2,9 +2,9 @@
 name: inspector
 description: Proves a slice or feature is done by running it. Reads the spec's Done when items, runs the tests that encode them (driving the software where no test exists), judges test fidelity, captures evidence, stamps the blueprint, and produces a signed report. Runs with fresh eyes — ideally a separate subagent. Run after builder — on [inspect]-flagged slices and for final sign-off.
 license: MIT
-compatibility: Claude Code, installed as the plumbline plugin. Runs the project's test and run/demo commands. Uses Playwright (Python) for browser UI evidence, installed only with approval.
+compatibility: Any agent host that reads Agent Skills and has a shell; tested in Claude Code, where it ships in the plumbline plugin. Runs the project's test and run/demo commands. Uses Playwright (Python) for browser UI evidence, installed only with approval.
 metadata:
-  version: "1.2"
+  version: "1.3"
 ---
 
 ## Contract terms — read first

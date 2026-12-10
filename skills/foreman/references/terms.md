@@ -4,7 +4,7 @@
 
 # Plumbline TERMS — the cross-skill contract
 
-**Version:** v1.2 (tracks the skill suite version)
+**Version:** v1.3 (tracks the skill suite version)
 
 Single source of truth for every term, token, and status string shared by more than one
 Plumbline skill. One skill **produces** a token; one or more others **consume** it. When
@@ -175,4 +175,4 @@ Every skill must agree byte-for-byte. `[feature]` is the feature's lowercase slu
 
 **Every generated report under `Plumbline/` carries `_YYYY-MM-DD_HH-MM`** (hyphens) — so reruns sort by time and never overwrite a prior run. Blueprint **stamps** use `HH:MM` (colon — they are text, not filenames). The append-only decision log stays date-only (`[feature]_YYYY-MM-DD.md`).
 
-**Times come from the clock.** Read the date and time when you write the file or stamp (e.g. `date +%Y-%m-%d_%H-%M` in a POSIX shell, `Get-Date -Format yyyy-MM-dd_HH-mm` in PowerShell); never estimate or invent one. A skill with no shell (surveyor) takes the time from its caller. Run directly with no time given, it writes `00-00` for the time and says so in the report.
+**Times come from the clock.** Read the date and time when you write the file or stamp (e.g. `date +%Y-%m-%d_%H-%M` in a POSIX shell, `Get-Date -Format yyyy-MM-dd_HH-mm` in PowerShell); never estimate or invent one. A skill with no shell (surveyor) takes the time from its caller. Run directly with no time given, it writes `00-00` for the time and says so in the report; if that name is taken it raises the minutes (`00-01`, `00-02`, …) until the name is free.

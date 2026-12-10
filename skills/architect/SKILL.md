@@ -2,9 +2,9 @@
 name: architect
 description: Defines a feature or project and writes the spec — by interviewing the user, or in autonomous mode by expanding a written brief and sorting every gap into a low-surprise assumption (non-blocking) or a genuine fork (an Open Question that halts). Also runs in adapt mode to ingest an existing project's docs and code into a Plumbline spec (brownfield onboarding via adopt). Run at the start of any new feature or project, or to update an existing spec. Also flags (does not perform) a restructure when the spec or a single feature grows too large.
 license: MIT
-compatibility: Claude Code, installed as the plumbline plugin.
+compatibility: Any agent host that reads Agent Skills and can read and write files; tested in Claude Code, where it ships in the plumbline plugin.
 metadata:
-  version: "1.2"
+  version: "1.3"
 ---
 
 ## Contract terms — read first

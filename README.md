@@ -36,7 +36,7 @@ Plumbline runs in two directions. **Build** takes an idea to verified code throu
 
 | Stage | Owns | Produces |
 |-------|------|----------|
-| **scaffold** | Bootstrapping a greenfield project (run once) | The folder skeleton + a `CLAUDE.md` contract (+ `git init`) |
+| **scaffold** | Bootstrapping a greenfield project (run once) | The folder skeleton + the project contract (`AGENTS.md` by default, + `git init`) |
 | **adopt** | Onboarding an existing project (run once) | The skeleton laid non-destructively; Stack/Commands detected from the real code |
 | **architect** | Defining *what* to build | `Planning/specs/[feature]_spec.md` with inline acceptance criteria, a decision log |
 | **foreman** | Planning *how* to build it | `Plumbline/blueprints/[feature]_BP.md`: slices of ordered steps |
@@ -127,23 +127,29 @@ At runtime no skill reads the whole thing. Each `TERMS.md` section is audience-t
 
 And it's checked. `tools/audit.py` verifies every skill and agent against the contract, deterministically, on every push via CI. It checks frontmatter validity, skill headers against the open [Agent Skills standard](https://agentskills.io/specification), one version stamp everywhere, slice load-lines, reference resolvability, skill-name resolution, and that every generated slice still matches `TERMS.md`. It's the framework's own "trust, but verify" turned on itself.
 
-*(Operational detail lives in **[DIRECTIONS.md](DIRECTIONS.md)**: the folder map, the `CLAUDE.md` fields, the Change rules, running the audit.)*
+*(Operational detail lives in **[DIRECTIONS.md](DIRECTIONS.md)**: the folder map, the project contract's fields, the Change rules, running the audit.)*
 
 ---
 
 ## Version
 
+**v1.3**:
+- **The project contract is no longer a Claude file.** `scaffold` and `adopt` write the contract into `AGENTS.md`, the file most agent hosts load on their own, with a one-line `CLAUDE.md` that imports it. A project that already has an instruction file keeps it, and a workspace rule can name another file. Projects built under v1.2 keep working as they are. The skills call it "the project contract" and find it by one rule in `TERMS.md` §8.
+- **Each skill folder carries what it needs.** A skill reads `references/terms.md` in its own folder, so the seven worker skills run by hand in any host that reads [Agent Skills](https://agentskills.io/specification). The two orchestrators, `homeowner` and `walkthrough`, start subagents and stay Claude Code only. See [DIRECTIONS.md](DIRECTIONS.md), "Other hosts".
+- **Inspector probes.** At final sign-off the inspector checks up to five criteria with inputs that appear in no committed test, worked out from the spec alone. A failed probe is a failed criterion.
+- Smaller: `foreman` checks its plan by reading and never by building the tool, and `surveyor` never overwrites an earlier report when it has no clock.
+
 **v1.2**:
 - **Acceptance-test-driven, by name.** Every committed test is run before its code and seen failing (a `Red:` mark in the blueprint). A test that can't fail first, such as one that checks nothing is reported, gets inspector's break-the-code check: break a scratch copy of the code and the test must go red.
 - **A blueprint without code.** `foreman` hands the builder exact tests, inputs, expected results and addresses; the builder writes the code. In the testbed this matched the reference on every case at about half the tokens of the code-carrying blueprint.
-- **Style lives in each project's contract.** `CLAUDE.md` names a style and a lint command, and a tool enforces it.
+- **Style lives in each project's contract.** The contract names a style and a lint command, and a tool enforces it.
 - **Skill headers follow the open [Agent Skills standard](https://agentskills.io/specification)**, and one version stamp runs through the plugin, `TERMS.md`, the contract and every skill.
 - **A testbed** ([testbed/](testbed/README.md)): briefs Plumbline builds from, each graded by a grader the build never sees, against a reference implementation. Five trials and what each one changed are in [testbed/RESULTS.md](testbed/RESULTS.md).
 - Smaller: status lines for `scaffold` and `adopt`, report times read from the clock, assumptions tagged `[output]` or `[form]` with the output-changing ones listed first, and a root [AGENTS.md](AGENTS.md) for agents working on Plumbline itself.
 
 **v1.1**: brownfield `adopt`, and generated output under a single `Plumbline/` folder.
 
-Every scaffolded project's `CLAUDE.md` records the Plumbline version it was born under, so a project can tell when the skills have moved on without it.
+Every scaffolded project's contract records the Plumbline version it was born under, so a project can tell when the skills have moved on without it.
 
 Known issues: [docs/known-issues/](docs/known-issues/). The one on record (spawned worker agents failing, fixed in v1.0.1) is resolved.
 

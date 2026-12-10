@@ -15,7 +15,7 @@ because each file is internally consistent.
 
 | Layer | File(s) | Catches | Runs |
 |---|---|---|---|
-| **Contract** | `TERMS.md` → generated `terms/<skill>.md` slices | nothing itself; it's the datum | read by each skill at runtime |
+| **Contract** | `TERMS.md` → a generated `references/terms.md` slice in each skill's folder | nothing itself; it's the datum | read by each skill at runtime |
 | **Mechanical audit** | `audit.py` | everything with a single right answer | CI, every push |
 | **Semantic audit** | `auditor.md` | producer/consumer disagreements a script can't judge | by hand (an LLM pass), after edits and before releases |
 
@@ -26,7 +26,7 @@ file, in numbered sections. Each section carries an `<!-- audience: skill, skill
 who is bound by it.
 
 Skills don't read the whole contract at runtime. `audit.py --write-terms` generates
-`terms/<skill>.md`, the preamble plus only that skill's sections. This matters when an
+`skills/<skill>/references/terms.md`, the preamble plus only that skill's sections. This matters when an
 orchestrator spawns many subagents per run: each spawn pays to load its contract, so scoping the
 slice cuts a fixed per-spawn token cost (roughly in half here) without weakening the drift-guard.
 The slices are **committed generated output**: never hand-edited, always reproducible from
@@ -39,11 +39,11 @@ Stdlib-only Python; exit 0 = clean, 1 = findings. Checks only things with one ri
 
 1. **Frontmatter.** Parseable YAML with `name` + `description`, and no unquoted colon-space
    (the YAML break that silently drops *all* frontmatter at runtime).
-2. **Contract load.** Every skill loads its `terms/<skill>.md` slice.
-3. **Resolvable references.** Every `${CLAUDE_PLUGIN_ROOT}/<path>` points at a real file.
+2. **Contract load.** Every skill loads its own `references/terms.md` slice.
+3. **Resolvable references.** Every `${CLAUDE_PLUGIN_ROOT}/<path>` in an agent, and every `references/` or `assets/` path in a skill, points at a real file. A skill file that uses `${CLAUDE_PLUGIN_ROOT}` at all is a finding: a skill folder carries what it reads.
 4. **Skill-name resolution.** Every `run/spawn **name**` invocation names a real skill.
-5. **Slice freshness.** Every `terms/*.md` byte-matches what TERMS.md generates; missing,
-   stale, and orphaned slices are findings.
+5. **Slice freshness.** Every skill's `references/terms.md` byte-matches what TERMS.md generates; a missing
+   or stale slice is a finding, and so is a copy of the contract template that differs from scaffold's.
 6. **Skill standard.** Every SKILL.md header uses only the six
    [Agent Skills](https://agentskills.io/specification) fields (`name`, `description`,
    `license`, `compatibility`, `metadata`, `allowed-tools`), `name` is valid and matches its

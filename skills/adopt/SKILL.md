@@ -2,9 +2,9 @@
 name: adopt
 description: Bootstrap Plumbline into an existing project — lay the Plumbline/ machinery and Planning/ skeleton non-destructively, detect and fill Stack/Commands from the real code, and record where the project's spec docs live so architect can ingest them. The brownfield counterpart to scaffold. Run once at onboarding.
 license: MIT
-compatibility: Claude Code, installed as the plumbline plugin. Uses git unless the project sets History mode to none. Reads the project's own build and config files to detect its stack.
+compatibility: Any agent host that reads Agent Skills and can read and write files; tested in Claude Code, where it ships in the plumbline plugin. Uses git unless the project sets History mode to none. Reads the project's own build and config files to detect its stack.
 metadata:
-  version: "1.2"
+  version: "1.3"
 ---
 
 ## Contract terms — read first

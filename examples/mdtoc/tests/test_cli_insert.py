@@ -104,3 +104,26 @@ def test_idempotent_on_second_run(tmp_path):
     after_second = md.read_bytes()
 
     assert after_second == after_first
+
+
+def test_insert_keeps_lf_line_endings(tmp_path):
+    md = tmp_path / "doc.md"
+    md.write_bytes(b"# Alpha\n\n<!-- toc -->\n<!-- /toc -->\n\n## Beta\ntext\n")
+
+    assert _run_insert(md).returncode == 0
+
+    out = md.read_bytes()
+    assert b"\r" not in out
+    assert b"- [Alpha](#alpha)\n  - [Beta](#beta)\n" in out
+
+
+def test_insert_keeps_crlf_line_endings(tmp_path):
+    md = tmp_path / "doc.md"
+    md.write_bytes(b"# Alpha\r\n\r\n<!-- toc -->\r\n<!-- /toc -->\r\n\r\n## Beta\r\ntext\r\n")
+
+    assert _run_insert(md).returncode == 0
+
+    out = md.read_bytes()
+    assert out.count(b"\n") == out.count(b"\r\n")  # every line still ends CRLF
+    assert b"- [Alpha](#alpha)\r\n  - [Beta](#beta)\r\n" in out
+    assert out.endswith(b"## Beta\r\ntext\r\n")
