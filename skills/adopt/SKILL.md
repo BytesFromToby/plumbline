@@ -41,6 +41,8 @@ List the project root and classify it:
 - **Empty / greenfield** — no real source code, no build files → **stop and point at `scaffold`.** adopt is for projects that already have code.
 - **Brownfield** — real source code present, but no `Planning/` + `CLAUDE.md` → proceed.
 
+A `CLAUDE.md` that is a pointer (one `@<file>` line, TERMS §8) counts as present, and the file it names is the contract.
+
 Never overwrite an existing file at any step. If a partial Plumbline structure exists, fill only what's missing.
 
 ---
@@ -86,7 +88,9 @@ Create `CLAUDE.md` from **`${CLAUDE_PLUGIN_ROOT}/skills/scaffold/contract-templa
 - **Stack** and **Commands** — the detected stack, test command, run command, Style and Lint. Only leave a field `[pending — architect]` if you genuinely could not detect it and the caller couldn't supply it.
 - **History Mode** — from Step 4.
 
-If `CLAUDE.md` already exists, append only missing sections — never touch existing content.
+**Which file.** Same rule as scaffold: the contract is `CLAUDE.md` itself unless the caller, or a workspace rule already loaded in this session, names another **Contract file** (TERMS §10); then write the contract into that file and `CLAUDE.md` as the single line `@<file>`.
+
+If `CLAUDE.md` already exists, append only missing sections — never touch existing content. If it is a pointer, append the missing sections to the file it names and leave the pointer as it is.
 
 ---
 

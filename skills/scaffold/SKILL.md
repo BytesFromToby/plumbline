@@ -43,7 +43,7 @@ folder (walkthrough makes it lazily), `Plumbline/architecture.md` (written only 
 map), or a spec template (the spec format lives in `architect`).
 
 **Files:**
-- `CLAUDE.md` — the project contract, from `${CLAUDE_PLUGIN_ROOT}/skills/scaffold/contract-template.md` (created only if missing).
+- `CLAUDE.md` — the project contract, from `${CLAUDE_PLUGIN_ROOT}/skills/scaffold/contract-template.md` (created only if missing). When a **Contract file** other than `CLAUDE.md` is named (TERMS §10), the contract goes into that file and `CLAUDE.md` is the one-line pointer to it (TERMS §8, **Pointer form**).
 
 ---
 
@@ -100,12 +100,14 @@ UI evidence line.** Scaffold makes no stack or command decisions: those are cons
 gets built, which architect settles when it writes the first spec. Don't guess them — a placeholder
 that architect fills is correct; a guessed command that inspector later can't run is not.
 
-If `CLAUDE.md` already exists, append only missing sections — never touch existing content.
+**Which file.** By default the contract is `CLAUDE.md` itself. If the caller, or a workspace rule already loaded in this session, names another file as the home for project instructions (the **Contract file**, TERMS §10, e.g. `CONTEXT.md` or `AGENTS.md`), write the contract into that file and write `CLAUDE.md` as the single line `@<file>`. Don't pick a name nobody gave. Everywhere below, "`CLAUDE.md`" means the contract, wherever it lives.
+
+If `CLAUDE.md` already exists, append only missing sections — never touch existing content. If it is a pointer (one `@<file>` line), the contract is the file it names: append there and leave the pointer as it is.
 
 Set the contract's `## History` **Mode:** line to the chosen mode — `git` by default, `none` if the
 caller asked for a no-git project.
 
-**git mode only —** finish with the first commit: the skeleton plus `CLAUDE.md`, message like
+**git mode only —** finish with the first commit: the skeleton plus `CLAUDE.md` (and the contract file, when it is a separate file), message like
 `Scaffold: project skeleton + contract (Plumbline v[the contract's version])`. In `none` mode there is nothing to
 commit; the files on disk are the record.
 

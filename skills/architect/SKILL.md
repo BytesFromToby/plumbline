@@ -29,7 +29,7 @@ Before anything else, read your slice of the Plumbline contract at **`${CLAUDE_P
 First establish whether a human is in the loop — it changes how you gather requirements (Step 2) and how you hand off (Step 6).
 
 1. Check `Planning/specs/` — list any existing specs.
-2. Check for `CLAUDE.md` — if present, read it: stack, conventions, test/run commands. **If its Stack and Commands are still `[pending — architect]` placeholders** (a fresh scaffold), you own filling them when you write — see Step 3b.
+2. Check for `CLAUDE.md` — if present, read it: stack, conventions, test/run commands. If it is a pointer (one `@<file>` line, TERMS §8), the contract is the file it names: read that, and make every later write to "`CLAUDE.md`" there. **If its Stack and Commands are still `[pending — architect]` placeholders** (a fresh scaffold), you own filling them when you write — see Step 3b.
 3. **Determine your mode:**
    - **Autonomous mode** — an orchestrator invoked you with a written brief and no interactive human. You **cannot ask questions**; you expand the brief and route every gap to Open Questions (Step 2, brief-expansion path).
    - **Interview mode** — a human is present (the default when run directly). You elicit the spec by asking.

@@ -86,7 +86,7 @@ Every skill must agree byte-for-byte. `[feature]` is the feature's lowercase slu
 | `Plumbline/surveys/Survey_[YYYY-MM-DD]_[HH-MM].md` (or `Survey_[feature]_[YYYY-MM-DD]_[HH-MM].md`) | surveyor | dated drift report |
 | `Plumbline/walkthrough/WalkthroughLog_[YYYY-MM-DD]_[HH-MM].md`, `Recommendations_[YYYY-MM-DD]_[HH-MM].md` | walkthrough | |
 | `Plumbline/homeowner/HomeownerLog_[YYYY-MM-DD]_[HH-MM].md` | homeowner | run log |
-| `CLAUDE.md` | scaffold / adopt (write) / architect (fills) | the project contract (§9) |
+| `CLAUDE.md` | scaffold / adopt (write) / architect (fills) | the project contract (§10). **Pointer form:** when `CLAUDE.md` holds nothing but one import line `@<file>` (e.g. `@CONTEXT.md` or `@AGENTS.md`), the contract is `<file>`. Every skill reads the contract there, and every write this contract assigns to `CLAUDE.md` goes there. The pointer file itself is never edited. |
 
 **Every generated report under `Plumbline/` carries `_YYYY-MM-DD_HH-MM`** (hyphens) — so reruns sort by time and never overwrite a prior run. Blueprint **stamps** use `HH:MM` (colon — they are text, not filenames). The append-only decision log stays date-only (`[feature]_YYYY-MM-DD.md`).
 

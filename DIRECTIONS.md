@@ -111,6 +111,8 @@ The canonical list is `TERMS.md` §8; this table and each project's `CLAUDE.md` 
 
 The spec *format* isn't copied into the contract; it's authoritative in `architect`, so there's no separate template to drift.
 
+**The contract can live in another file.** If a project's `CLAUDE.md` holds only one import line, such as `@CONTEXT.md` or `@AGENTS.md`, the file it names is the contract: every skill reads it there and writes there, and the pointer is left alone. `scaffold` and `adopt` write the contract straight into `CLAUDE.md` unless you, or a workspace rule already loaded in the session, name another file. Then they write the contract into that file and `CLAUDE.md` as the one-line pointer (`TERMS.md` §8 and §10).
+
 ---
 
 ## Change rules: the order of operations

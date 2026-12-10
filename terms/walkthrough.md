@@ -133,7 +133,7 @@ Every skill must agree byte-for-byte. `[feature]` is the feature's lowercase slu
 | `Plumbline/surveys/Survey_[YYYY-MM-DD]_[HH-MM].md` (or `Survey_[feature]_[YYYY-MM-DD]_[HH-MM].md`) | surveyor | dated drift report |
 | `Plumbline/walkthrough/WalkthroughLog_[YYYY-MM-DD]_[HH-MM].md`, `Recommendations_[YYYY-MM-DD]_[HH-MM].md` | walkthrough | |
 | `Plumbline/homeowner/HomeownerLog_[YYYY-MM-DD]_[HH-MM].md` | homeowner | run log |
-| `CLAUDE.md` | scaffold / adopt (write) / architect (fills) | the project contract (§9) |
+| `CLAUDE.md` | scaffold / adopt (write) / architect (fills) | the project contract (§10). **Pointer form:** when `CLAUDE.md` holds nothing but one import line `@<file>` (e.g. `@CONTEXT.md` or `@AGENTS.md`), the contract is `<file>`. Every skill reads the contract there, and every write this contract assigns to `CLAUDE.md` goes there. The pointer file itself is never edited. |
 
 **Every generated report under `Plumbline/` carries `_YYYY-MM-DD_HH-MM`** (hyphens) — so reruns sort by time and never overwrite a prior run. Blueprint **stamps** use `HH:MM` (colon — they are text, not filenames). The append-only decision log stays date-only (`[feature]_YYYY-MM-DD.md`).
 
@@ -146,7 +146,8 @@ Every skill must agree byte-for-byte. `[feature]` is the feature's lowercase slu
 
 | Term | Definition |
 |---|---|
-| `CLAUDE.md` | The per-project contract scaffold writes and every skill reads: identity, stack, commands (Test, Run/demo, Style, Lint), change rules, folder map, Plumbline version stamp. |
+| `CLAUDE.md` | The per-project contract scaffold writes and every skill reads: identity, stack, commands (Test, Run/demo, Style, Lint), change rules, folder map, Plumbline version stamp. It may be a pointer (§8, **Pointer form**); wherever this contract says `CLAUDE.md`, a pointer means the file it imports. |
+| **Contract file** | The file scaffold and adopt write the contract into. Default: `CLAUDE.md` itself. When the caller, or instructions already loaded in the session (a workspace rule), name another file as the home for project instructions (e.g. `CONTEXT.md` or `AGENTS.md`), write the contract into that file and write `CLAUDE.md` as the single line `@<file>`. Never guess a name nobody gave. |
 | `[pending — architect]` | Placeholder scaffold leaves in `CLAUDE.md` for **Stack** and **Commands**. **architect** fills them when it writes the first spec — the one time architect writes to the contract. walkthrough must route an unfilled placeholder to Recommendations, **never fill it**. |
 | `Style` / `Lint` | Two `CLAUDE.md` **Commands** lines. `Style:` names the project's style (the stack's standard, e.g. PEP 8); Plumbline carries no style rules of its own. `Lint:` is the command that checks it (e.g. `ruff check .`), or `none` with a reason. **architect** fills both on a fresh scaffold; **adopt** detects them from the project's existing config. **builder** runs Lint at the start (failures already there are the *lint baseline*) and at every slice checkpoint, where a new failure in a file the slice touched blocks like a red test. **inspector** runs it once at final sign-off; a failure in a file the feature touched is a finding. **walkthrough** runs it in its baseline. |
 | `UI evidence tool` | A `CLAUDE.md` **Commands** line — `- UI evidence tool: <tool>` (e.g. `playwright (python)`) — that **architect** adds when the spec calls for a browser UI and **inspector** reads to choose its capture engine. Match the key exactly: inspector greps the literal `UI evidence tool` (no hyphen). |
