@@ -19,7 +19,7 @@ keeps them identical.
 - **Cross-skill only.** A term used inside one skill stays in that skill. This is a registry to
   match against, not a narrative — see the README for what each skill *does*.
 - **Referencing.** At runtime each skill reads its **generated slice** of this contract —
-  `terms/<skill>.md` under the plugin root, holding only the sections whose
+  `references/terms.md` in its own skill folder, holding only the sections whose
   `<!-- audience: ... -->` line names that skill. Regenerate the slices with
   `python tools/audit.py --write-terms`; the audit fails while they are stale, so a slice
   can never silently drift from this file. A skill that cannot load its slice must stop
@@ -86,7 +86,7 @@ Every skill must agree byte-for-byte. `[feature]` is the feature's lowercase slu
 | `Plumbline/surveys/Survey_[YYYY-MM-DD]_[HH-MM].md` (or `Survey_[feature]_[YYYY-MM-DD]_[HH-MM].md`) | surveyor | dated drift report |
 | `Plumbline/walkthrough/WalkthroughLog_[YYYY-MM-DD]_[HH-MM].md`, `Recommendations_[YYYY-MM-DD]_[HH-MM].md` | walkthrough | |
 | `Plumbline/homeowner/HomeownerLog_[YYYY-MM-DD]_[HH-MM].md` | homeowner | run log |
-| `CLAUDE.md` | scaffold / adopt (write) / architect (fills) | the project contract (§10). **Pointer form:** when `CLAUDE.md` holds nothing but one import line `@<file>` (e.g. `@CONTEXT.md` or `@AGENTS.md`), the contract is `<file>`. Every skill reads the contract there, and every write this contract assigns to `CLAUDE.md` goes there. The pointer file itself is never edited. |
+| the project contract (`AGENTS.md` by default) | scaffold / adopt (write) / architect (fills) | the per-project contract (§10). **Finding it:** (1) if `CLAUDE.md` holds nothing but one import line `@<file>` (e.g. `@AGENTS.md` or `@CONTEXT.md`), the contract is `<file>` (**pointer form**); (2) else `CLAUDE.md` itself, when it carries the `Plumbline:` stamp (projects born under v1.2 or older); (3) else `AGENTS.md`. Every read and write of the project contract goes to that file. A pointer file is never edited. |
 
 **Every generated report under `Plumbline/` carries `_YYYY-MM-DD_HH-MM`** (hyphens) — so reruns sort by time and never overwrite a prior run. Blueprint **stamps** use `HH:MM` (colon — they are text, not filenames). The append-only decision log stays date-only (`[feature]_YYYY-MM-DD.md`).
 

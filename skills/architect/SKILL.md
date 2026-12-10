@@ -9,7 +9,7 @@ metadata:
 
 ## Contract terms — read first
 
-Before anything else, read your slice of the Plumbline contract at **`${CLAUDE_PLUGIN_ROOT}/terms/architect.md`** — generated from the root `TERMS.md`, it holds every shared token, status line, and file-naming pattern this skill reads or writes. Reproduce them **verbatim**. **If you cannot load it, stop and report; do not guess the contract.**
+Before anything else, read your slice of the Plumbline contract at **`references/terms.md`** in this skill's folder (beside this `SKILL.md`) — generated from Plumbline's `TERMS.md`, it holds every shared token, status line, and file-naming pattern this skill reads or writes. Reproduce them **verbatim**. **If you cannot load it, stop and report; do not guess the contract.**
 
 ---
 
@@ -29,7 +29,7 @@ Before anything else, read your slice of the Plumbline contract at **`${CLAUDE_P
 First establish whether a human is in the loop — it changes how you gather requirements (Step 2) and how you hand off (Step 6).
 
 1. Check `Planning/specs/` — list any existing specs.
-2. Check for `CLAUDE.md` — if present, read it: stack, conventions, test/run commands. If it is a pointer (one `@<file>` line, TERMS §8), the contract is the file it names: read that, and make every later write to "`CLAUDE.md`" there. **If its Stack and Commands are still `[pending — architect]` placeholders** (a fresh scaffold), you own filling them when you write — see Step 3b.
+2. Find the project contract (TERMS §8, **Finding it**) — if present, read it: stack, conventions, test/run commands. Every later write to the contract goes to that same file, never to a pointer. **If its Stack and Commands are still `[pending — architect]` placeholders** (a fresh scaffold), you own filling them when you write — see Step 3b.
 3. **Determine your mode:**
    - **Autonomous mode** — an orchestrator invoked you with a written brief and no interactive human. You **cannot ask questions**; you expand the brief and route every gap to Open Questions (Step 2, brief-expansion path).
    - **Interview mode** — a human is present (the default when run directly). You elicit the spec by asking.
@@ -37,7 +37,7 @@ First establish whether a human is in the loop — it changes how you gather req
 
 Then classify the work — new project / new feature / spec update:
 - **Interview mode:** ask the user one question: **"Is this a new project, a new feature on an existing codebase, or an update to an existing spec?"**
-- **Autonomous mode:** infer it from the brief plus what's on disk — existing `Planning/` and `CLAUDE.md` with a matching spec → update; existing structure, new area → feature; neither → new project.
+- **Autonomous mode:** infer it from the brief plus what's on disk — existing `Planning/` and the project contract with a matching spec → update; existing structure, new area → feature; neither → new project.
 
 Whichever mode, handle these the same way once classified:
 
@@ -177,7 +177,7 @@ Use this format exactly. Inspector reads the literal `**Done when:**` heading an
 
 ## Step 3b — Fill the pending contract (first spec on a fresh scaffold)
 
-If `CLAUDE.md` carried `[pending — architect]` placeholders for Stack and Commands (noted in Step 1), fill them now — this is the one time architect writes to the contract. Scaffold left them deliberately: the stack and how-to-run are consequences of *what* you just specced, which is your call, not scaffold's.
+If the project contract carried `[pending — architect]` placeholders for Stack and Commands (noted in Step 1), fill them now — this is the one time architect writes to the contract. Scaffold left them deliberately: the stack and how-to-run are consequences of *what* you just specced, which is your call, not scaffold's.
 
 Replace **only** the placeholders (never touch the rest of scaffold's structure):
 - **Stack** — the language/framework the spec implies.
@@ -258,14 +258,14 @@ Architect produces artifacts and reports a status. **It never invokes the next s
 1. Review the spec at `Planning/specs/[feature]_spec.md`
 2. Review decisions at `Plumbline/decisions/[feature]_YYYY-MM-DD.md`
 3. Resolve any Open Questions before proceeding
-4. (First spec on a fresh scaffold: confirm the Stack/Commands you filled in `CLAUDE.md`)
+4. (First spec on a fresh scaffold: confirm the Stack/Commands you filled in the project contract)
 5. Run **foreman** to generate the blueprint from this spec
 
 **Autonomous mode** — emit a routable status, then stop. **Do not review your own spec or call foreman** — the spec review and the next-stage call are the orchestrator's job (convention-coupled, not call-coupled). Report:
 
 - **Spec:** `Planning/specs/[feature]_spec.md`
 - **Decision log:** `Plumbline/decisions/[feature]_YYYY-MM-DD.md`
-- **Contract:** if this was the first spec on a fresh scaffold, note you filled CLAUDE.md's pending Stack/Commands (Step 3b).
+- **Contract:** if this was the first spec on a fresh scaffold, note you filled the project contract's pending Stack/Commands (Step 3b).
 - **Status:**
   - `READY` — structural self-check passed; no Assumptions and no Open Questions, **or**
   - `READY · ASSUMPTIONS: N` — buildable, but N low-surprise defaults were assumed (from `## Assumptions`); list them verbatim. **Non-blocking** — the orchestrator proceeds and surfaces them for the human to confirm or override after. Use this *only* for cheap-to-change defaults (Step 2e); a fork belongs below.

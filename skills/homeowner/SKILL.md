@@ -9,7 +9,7 @@ metadata:
 
 ## Contract terms — read first
 
-Before anything else, read your slice of the Plumbline contract at **`${CLAUDE_PLUGIN_ROOT}/terms/homeowner.md`** — generated from the root `TERMS.md`, it holds every shared token, status line, and file-naming pattern this skill reads or writes. Reproduce them **verbatim**. **If you cannot load it, stop and report; do not guess the contract.**
+Before anything else, read your slice of the Plumbline contract at **`references/terms.md`** in this skill's folder (beside this `SKILL.md`) — generated from Plumbline's `TERMS.md`, it holds every shared token, status line, and file-naming pattern this skill reads or writes. Reproduce them **verbatim**. **If you cannot load it, stop and report; do not guess the contract.**
 
 ---
 
@@ -50,11 +50,11 @@ Every phase appends to this log; opening it first means even a Phase 1 or Phase 
 ### Phase 1 — Scaffold (greenfield only)
 
 **Greenfield or existing?** Check the project root:
-- **Existing** — `Planning/` and `CLAUDE.md` already present → **skip this phase.** Treat the brief as
+- **Existing** — `Planning/` and the project contract already present → **skip this phase.** Treat the brief as
   a new feature on an existing codebase and go to Phase 2.
 - **Greenfield** — neither present → run scaffold.
 
-**Spawn scaffold.** It lays the folder skeleton, inits git, and writes `CLAUDE.md` from the template —
+**Spawn scaffold.** It lays the folder skeleton, inits git, and writes the project contract from the template —
 **structure only.** You pass it nothing about the stack or commands: scaffold makes no such decisions
 and leaves them as `[pending — architect]` for Phase 2 to fill. This is why Phase 1 needs no
 command-passing and no scaffold blocking status — the one gap scaffold used to hit ("no real run
@@ -154,7 +154,7 @@ below is the **whole run's** log format — every phase appends its block as it 
 
 ## Phase 1 — Scaffold (greenfield only)
 Greenfield: yes → scaffold ran | no → skipped (existing project)
-[greenfield] Skeleton + git + CLAUDE.md created; Stack/Commands left pending for Phase 2.
+[greenfield] Skeleton + git + the project contract created; Stack/Commands left pending for Phase 2.
 
 ## Phase 2 — Spec
 Architect status: READY | READY · ASSUMPTIONS: N | OPEN_QUESTIONS: N  (+ SIZE_FLAGGED)
@@ -202,7 +202,7 @@ back.
 - the spec path Phase 3 marked `FAITHFUL` — `Planning/specs/[feature]_spec.md`,
 - the start slice (Slice 1, unless resuming).
 
-(Foreman reads `CLAUDE.md` itself for the stack and the real test command — you don't supply those.)
+(Foreman reads the project contract itself for the stack and the real test command — you don't supply those.)
 
 **It produces:**
 - `Plumbline/blueprints/[feature]_BP.md` — or, for a build over 10 slices, the part files
@@ -219,7 +219,7 @@ back.
 
 **Reading a block.** Phase 3 already guaranteed the spec exists, is faithful, carries `**Done when:**`
 items, and has no Open Questions — so foreman's spec-side stop conditions should never fire here. The
-one block that legitimately can is **no real test command in `CLAUDE.md`** — a contract/scaffold gap
+one block that legitimately can is **no real test command in the project contract** — a contract/scaffold gap
 foreman can't write real `Test:` lines against. That's a genuine human fix, not a gate failure.
 If instead a block cites a spec reason (missing spec, Open Questions, no Done-when), that means the
 Phase 3 gate let something through — surface it as a **gate miss**, don't paper over it by re-running.
@@ -291,7 +291,7 @@ items). Nothing is signed off until this passes.
 
 **Spawn inspector as a fresh subagent**, scope **final** — not a continuation of the build *or*
 of any Phase 5 mid-build inspection. Pass it the feature, `final`, and the run/demo command (it
-reads the spec, searches the blueprint parts for what's owed, and reads `CLAUDE.md` itself).
+reads the spec, searches the blueprint parts for what's owed, and reads the project contract itself).
 
 It verifies every spec Done-when item, judges test fidelity, captures evidence, writes
 `Plumbline/inspect/Inspect_[feature]_Final_[date]_[HH-MM].md`, and — on a clean pass — ticks the

@@ -9,7 +9,7 @@ metadata:
 
 ## Contract terms — read first
 
-Before anything else, read your slice of the Plumbline contract at **`${CLAUDE_PLUGIN_ROOT}/terms/walkthrough.md`** — generated from the root `TERMS.md`, it holds every shared token, status line, and file-naming pattern this skill reads or writes. Reproduce them **verbatim**. **If you cannot load it, stop and report; do not guess the contract.**
+Before anything else, read your slice of the Plumbline contract at **`references/terms.md`** in this skill's folder (beside this `SKILL.md`) — generated from Plumbline's `TERMS.md`, it holds every shared token, status line, and file-naming pattern this skill reads or writes. Reproduce them **verbatim**. **If you cannot load it, stop and report; do not guess the contract.**
 
 ---
 
@@ -23,7 +23,7 @@ Run `/walkthrough` and walk away. It ends with safe fixes applied and a prioriti
 
 Before starting, identify:
 1. **Project root** — the folder being walked
-2. **Test command**, **run/demo command** and **Lint command** — from the project's CLAUDE.md
+2. **Test command**, **run/demo command** and **Lint command** — from the project contract
 3. **Specs folder** — `Planning/specs/` (the convention; fall back to `docs/specs/` if that's what the project uses)
 4. **Output folder** — `Plumbline/walkthrough/` in the project root (create it if missing). Both this run's files land here, dated.
 
@@ -32,7 +32,7 @@ Before starting, identify:
 ## Rules
 - **No check-ins.** Do not ask for permission. Anything you cannot safely do autonomously goes to Recommendations.
 - **Spec is truth.** If code disagrees with the spec, the spec wins.
-- **Autonomy is fenced by the Change rules in CLAUDE.md (Quick Path / Full Path).** Apply **Quick-Path** changes yourself (no new/removed files, no schema change, no core-logic change, nothing that needs a decision doc). **One explicit file-creation exception: new *test* files are Quick-Path** — adding a test for existing behavior changes nothing a future reader needs explained. Anything that is **Full-Path** — schema, core logic, new/renamed non-test files, decisions worth recording — goes to **Recommendations**, not applied. Do not author decision docs unattended.
+- **Autonomy is fenced by the Change rules in the project contract (Quick Path / Full Path).** Apply **Quick-Path** changes yourself (no new/removed files, no schema change, no core-logic change, nothing that needs a decision doc). **One explicit file-creation exception: new *test* files are Quick-Path** — adding a test for existing behavior changes nothing a future reader needs explained. Anything that is **Full-Path** — schema, core logic, new/renamed non-test files, decisions worth recording — goes to **Recommendations**, not applied. Do not author decision docs unattended.
 - **Run the test command after every change.** If a change breaks tests and you can't fix it within the Quick-Path fence, revert it and log to Recommendations.
 - **Log everything** to `Plumbline/walkthrough/WalkthroughLog_YYYY-MM-DD_HH-MM.md` as you go.
 - **Commit nothing.** Leave all changes uncommitted for review.
@@ -43,7 +43,7 @@ Before starting, identify:
 
 ### Phase 1 — Baseline
 1. Run any health scripts the project has (check `tools/` if it exists).
-2. Run the test command. Log pass/fail. Then run the **Lint** command from CLAUDE.md, unless it is `none`, and log its result. A lint fix is a Quick-Path change only when it leaves behavior unchanged (formatting, an unused import); anything else goes to Recommendations. An unfilled `Style:` or `Lint:` placeholder goes to Recommendations, never filled by you.
+2. Run the test command. Log pass/fail. Then run the **Lint** command from the project contract, unless it is `none`, and log its result. A lint fix is a Quick-Path change only when it leaves behavior unchanged (formatting, an unused import); anything else goes to Recommendations. An unfilled `Style:` or `Lint:` placeholder goes to Recommendations, never filled by you.
 3. If specs carry "Done when" items, run **inspector** to learn what is actually *proven*, not just what compiles. **Spawn it as a separate subagent** — inspector's value depends on fresh eyes, and running it inline in this session defeats that. Log the result it reports back. If inspector returns **`BLOCKED`** (the run/demo command won't launch — nothing can be verified), log that as "no runtime baseline" and carry it to Recommendations as a HIGH item; do not treat a `BLOCKED` as a proof result, and don't try to fix the launch yourself if it's Full-Path.
 4. Record all of this as the baseline in WalkthroughLog.
 
@@ -58,17 +58,17 @@ Run the **surveyor** skill to detect drift — do not reimplement detection here
 2. Add tests for them — adding tests is Quick-Path. Run the full suite after.
 
 ### Phase 4 — Documentation
-Improve project docs for clarity: `CLAUDE.md`, `CONTEXT.md` / `REFERENCES.md`. Remove redundancy and stale info; make file maps scannable.
+Improve project docs for clarity: the project contract and any other root map files (e.g. `CONTEXT.md`, `REFERENCES.md`). Remove redundancy and stale info; make file maps scannable.
 
 **Walk test — judge the contract as an agent with no memory would:**
-1. From `CLAUDE.md` plus at most two more reads, can you answer *where am I* and *where do I go for task X* (find the current spec, its blueprint, the latest inspection)?
+1. From the project contract plus at most two more reads, can you answer *where am I* and *where do I go for task X* (find the current spec, its blueprint, the latest inspection)?
 2. Can you state build status purely by scanning `Plumbline/` and the blueprint's checkboxes — no prose summary required?
-3. Is `CLAUDE.md` carrying content that belongs in a spec, reference, or decision doc? Move the payload to its home and leave a pointer (a doc edit — Quick-Path).
+3. Is the project contract carrying content that belongs in a spec, reference, or decision doc? Move the payload to its home and leave a pointer (a doc edit — Quick-Path).
 4. Is any fact stated in two places? Pick one home; link from the other.
 
 A walk-test failure that needs files moved or renamed is Full-Path — route it to Recommendations rather than fixing structure unattended.
 - **Do not edit skill files or other tooling.** If a skill or tool should change, write it to Recommendations — walkthrough does not rewrite its own machinery unattended.
-- **Never fill a `[pending — architect]` contract field.** If `CLAUDE.md`'s Stack or Commands are still placeholders, that's not a doc cleanup — it's drift (architect should have filled them at the first spec). Route it to **Recommendations** ("contract Stack/Commands never filled — run architect"); do not fabricate the stack or a run command yourself.
+- **Never fill a `[pending — architect]` contract field.** If the project contract's Stack or Commands are still placeholders, that's not a doc cleanup — it's drift (architect should have filled them at the first spec). Route it to **Recommendations** ("contract Stack/Commands never filled — run architect"); do not fabricate the stack or a run command yourself.
 
 ### Phase 5 — Tools
 Look for repeatable tasks worth a helper script (health checks, cross-reference validators). If you write one, create `tools/` lazily at that point (it is not pre-created). A new tool script is Full-Path — propose it in Recommendations first unless it is a trivial, self-contained check.

@@ -9,7 +9,7 @@ metadata:
 
 ## Contract terms — read first
 
-Before anything else, read your slice of the Plumbline contract at **`${CLAUDE_PLUGIN_ROOT}/terms/foreman.md`** — generated from the root `TERMS.md`, it holds every shared token, status line, and file-naming pattern this skill reads or writes. Reproduce them **verbatim**. **If you cannot load it, stop and report; do not guess the contract.**
+Before anything else, read your slice of the Plumbline contract at **`references/terms.md`** in this skill's folder (beside this `SKILL.md`) — generated from Plumbline's `TERMS.md`, it holds every shared token, status line, and file-naming pattern this skill reads or writes. Reproduce them **verbatim**. **If you cannot load it, stop and report; do not guess the contract.**
 
 ---
 
@@ -36,14 +36,14 @@ The blueprint is the builder's step-by-step execution plan. It breaks the spec i
 
 Ask the user which spec to work from if it isn't obvious. Read `Planning/specs/[feature]_spec.md` in full.
 
-Then read **`CLAUDE.md`** — you need its stack and, above all, its **test command** and run/demo command. The `Test:` line you write into every step must be the project's *real* command, not an invented invocation; inspector later runs exactly what you plan here, so a made-up command poisons the whole chain. If `CLAUDE.md` is missing or names no test command, that's a stop-and-report condition — the blueprint can't pin real tests without it.
+Then read **the project contract** — you need its stack and, above all, its **test command** and run/demo command. The `Test:` line you write into every step must be the project's *real* command, not an invented invocation; inspector later runs exactly what you plan here, so a made-up command poisons the whole chain. If the project contract is missing or names no test command, that's a stop-and-report condition — the blueprint can't pin real tests without it.
 
 **Stop and report if:**
 - No spec exists — tell the user to run **architect** first
 - The spec has Open Questions that are unresolved — those must be answered before a blueprint can be written
 - The spec has no `**Done when:**` items — the builder has nothing to target
 - The spec **has** `**Done when:**` items but any are **untagged** (missing both `[automated]` and `[human-required]`) — an untagged criterion plans no test and would slip through Step 4's coverage check unseen, shipping a test-free blueprint. The spec is malformed (architect tags every criterion — TERMS §1); tell the user to run **architect** to tag them. Never proceed by silently treating untagged items as needing no test.
-- No `CLAUDE.md`, or it declares no real test command — there's nothing concrete to encode `Test:` lines against (tell the user to run **scaffold**, or to add the command)
+- No project contract, or it declares no real test command — there's nothing concrete to encode `Test:` lines against (tell the user to run **scaffold**, or to add the command)
 
 ---
 
@@ -206,4 +206,4 @@ Emit one report. A human reads the summary and acts on it; an orchestrator route
 
 **Status line** (last line of the report):
 - `BLUEPRINT_READY` — Step 4 passed; the plan is complete and the build can begin.
-- `BLUEPRINT_BLOCKED: <reason>` — a Step 1 stop condition held (no spec / unresolved Open Questions / no `**Done when:**` items / untagged Done-when items / no real test command in `CLAUDE.md`). The blueprint was not written; state exactly what must be resolved first.
+- `BLUEPRINT_BLOCKED: <reason>` — a Step 1 stop condition held (no spec / unresolved Open Questions / no `**Done when:**` items / untagged Done-when items / no real test command in the project contract). The blueprint was not written; state exactly what must be resolved first.

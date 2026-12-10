@@ -9,7 +9,7 @@ metadata:
 
 ## Contract terms — read first
 
-Before anything else, read your slice of the Plumbline contract at **`${CLAUDE_PLUGIN_ROOT}/terms/surveyor.md`** — generated from the root `TERMS.md`, it holds every shared token, status line, and file-naming pattern this skill reads or writes. Reproduce them **verbatim**. **If you cannot load it, stop and report; do not guess the contract.**
+Before anything else, read your slice of the Plumbline contract at **`references/terms.md`** in this skill's folder (beside this `SKILL.md`) — generated from Plumbline's `TERMS.md`, it holds every shared token, status line, and file-naming pattern this skill reads or writes. Reproduce them **verbatim**. **If you cannot load it, stop and report; do not guess the contract.**
 
 ---
 
@@ -84,7 +84,7 @@ Sort everything you find into four categories. For each item, capture the spec f
 
 For each finding, decide the recommendation — exactly one of:
 - **Fix the spec** (run **architect**) — the code is right, the spec is stale.
-- **Fix the code** (run **builder**, under the Change rules in CLAUDE.md) — the spec is right, the code drifted.
+- **Fix the code** (run **builder**, under the Change rules in the project contract) — the spec is right, the code drifted.
 - **Add the missing test** — for an untested `[automated]` item.
 - **Open question** — needs a human decision before either side moves.
 

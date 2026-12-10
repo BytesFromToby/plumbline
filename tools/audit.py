@@ -10,21 +10,26 @@ Checks:
   1. Frontmatter  -- every SKILL.md / agent .md has parseable frontmatter with
                      `name` + `description`, and no unquoted colon-space in a
                      value (the YAML break that silently drops all frontmatter).
-  2. Contract load -- every skill loads its slice ${CLAUDE_PLUGIN_ROOT}/terms/<skill>.md.
-  3. Resolvable    -- every ${CLAUDE_PLUGIN_ROOT}/<path> reference points at a
-                     file that actually exists in the repo.
+  2. Contract load -- every skill loads its own slice, references/terms.md.
+  3. Resolvable    -- every ${CLAUDE_PLUGIN_ROOT}/<path> reference in an agent, and
+                     every references/ or assets/ path in a skill, points at a
+                     file that actually exists.
   4. Skill names   -- every `run/spawn/call **name**` invocation names a real skill.
-  5. Terms slices  -- every terms/<skill>.md matches what TERMS.md's audience
-                     lines generate (stale/missing/orphaned slices are findings).
+  5. Terms slices  -- every skills/<skill>/references/terms.md matches what
+                     TERMS.md's audience lines generate (stale or missing slices
+                     are findings), and adopt's copy of the contract template
+                     matches scaffold's.
   6. Skill standard -- every SKILL.md header uses only the six Agent Skills fields
                      (agentskills.io/specification), with a valid `name` matching its
                      folder and the spec's length limits; Plumbline also requires
                      `license`, `compatibility` and `metadata.version`.
   7. Version       -- plugin.json, TERMS.md, the contract template stamp and every
                      skill's metadata.version name the same suite version.
+  8. Self-contained -- no skill file depends on ${CLAUDE_PLUGIN_ROOT}, so a skill
+                     folder works in any host that reads Agent Skills.
 
-`python tools/audit.py --write-terms` regenerates the terms/ slices from
-TERMS.md, then runs the full audit. Run it after any TERMS.md edit and commit
+`python tools/audit.py --write-terms` regenerates each skill's references/terms.md
+from TERMS.md (and adopt's template copy), then runs the full audit. Run it after any TERMS.md edit and commit
 the slices; plain `audit.py` (as in CI) only verifies, never writes.
 
 Exit code 0 = clean, 1 = findings (CI-friendly). Stdlib only.
@@ -36,7 +41,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent  # tools/ -> repo root
 TERMS_MD = ROOT / "TERMS.md"
-TERMS_DIR = ROOT / "terms"
+OLD_TERMS_DIR = ROOT / "terms"  # pre-v1.3 home of the slices; must not come back
+SKILLS_DIR = ROOT / "skills"
 
 PLUGIN_ROOT_REF = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/([^\s`)\"'\]]+)")
 SECTION_HEAD = re.compile(r"^## §(\d+)[^\n]*$", re.MULTILINE)
@@ -53,7 +59,10 @@ SKILL_NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 # Plumbline's own rule on top of the standard: every skill declares these.
 PLUMBLINE_REQUIRED = ("license", "compatibility")
 PLUGIN_JSON = ROOT / ".claude-plugin" / "plugin.json"
-CONTRACT_TEMPLATE = ROOT / "skills" / "scaffold" / "contract-template.md"
+CONTRACT_TEMPLATE = ROOT / "skills" / "scaffold" / "assets" / "contract-template.md"
+TEMPLATE_COPIES = (ROOT / "skills" / "adopt" / "assets" / "contract-template.md",)
+SLICE_REL = "references/terms.md"
+LOCAL_REF = re.compile(r"`((?:references|assets)/[^\s`]+)`")
 
 findings = []  # (check, path, line, message)
 
@@ -186,10 +195,22 @@ def check_versions(skill_versions):
 
 
 def check_load_line(path, text):
-    slice_ref = f"${{CLAUDE_PLUGIN_ROOT}}/terms/{path.parent.name}.md"
-    if slice_ref not in text:
+    if SLICE_REL not in text:
         add("contract-load", path, 1,
-            f"skill never loads {slice_ref} -- runs blind to its contract slice")
+            f"skill never loads {SLICE_REL} -- runs blind to its contract slice")
+
+
+def check_self_contained(path, text):
+    """A skill file names nothing outside its own folder: no plugin-root variable,
+    and every references/ or assets/ path it names exists beside it."""
+    for m in re.finditer(r"\$\{CLAUDE_PLUGIN_ROOT\}", text):
+        add("self-contained", path, line_of(text, m.start()),
+            "skill file uses ${CLAUDE_PLUGIN_ROOT} -- name a path inside the skill's own folder")
+    for m in LOCAL_REF.finditer(text):
+        rel = m.group(1).rstrip(".,;:)*")
+        if not (path.parent / rel).exists():
+            add("resolvable", path, line_of(text, m.start()),
+                f"reference {rel} does not resolve inside {path.parent.name}/")
 
 
 def check_resolvable(path, text):
@@ -270,9 +291,9 @@ def check_terms_slices(skill_names, write=False):
         return
     for skill in sorted(skill_names):
         expected = render_slice(skill, preamble, sections)
-        out = TERMS_DIR / f"{skill}.md"
+        out = SKILLS_DIR / skill / SLICE_REL
         if write:
-            TERMS_DIR.mkdir(exist_ok=True)
+            out.parent.mkdir(exist_ok=True)
             out.write_text(expected, encoding="utf-8", newline="\n")
         elif not out.exists():
             add("terms-stale", out, 1,
@@ -281,11 +302,23 @@ def check_terms_slices(skill_names, write=False):
             add("terms-stale", out, 1,
                 "slice does not match TERMS.md -- run `python tools/audit.py --write-terms` "
                 "and commit (never edit slices by hand)")
-    if TERMS_DIR.exists():
-        for stray in sorted(TERMS_DIR.glob("*.md")):
-            if stray.stem not in skill_names:
-                add("terms-stale", stray, 1,
-                    "orphaned slice -- no skill with this name; delete it")
+    if OLD_TERMS_DIR.exists():
+        for stray in sorted(OLD_TERMS_DIR.glob("*.md")):
+            add("terms-stale", stray, 1,
+                "slice in the old root terms/ folder -- slices live in "
+                "skills/<skill>/references/terms.md now; delete it")
+    # adopt carries a generated copy of scaffold's contract template
+    if CONTRACT_TEMPLATE.exists():
+        source = CONTRACT_TEMPLATE.read_bytes()
+        for copy in TEMPLATE_COPIES:
+            if write:
+                copy.parent.mkdir(exist_ok=True)
+                copy.write_bytes(source)
+            elif not copy.exists() or copy.read_bytes() != source:
+                add("terms-stale", copy, 1,
+                    "copy of the contract template is missing or differs from "
+                    "skills/scaffold/assets/contract-template.md -- run "
+                    "`python tools/audit.py --write-terms` and commit")
 
 
 def main():
@@ -305,8 +338,9 @@ def main():
         check_frontmatter(path, text)
         skill_versions.append((path, check_skill_standard(path, text)))
         check_load_line(path, text)
-        check_resolvable(path, text)
         check_invocations(path, text, skill_names)
+    for path in sorted(SKILLS_DIR.glob("*/*.md")):  # SKILL.md plus mode files
+        check_self_contained(path, path.read_text(encoding="utf-8"))
 
     for path in agents:
         text = path.read_text(encoding="utf-8")
@@ -318,7 +352,7 @@ def main():
 
     print(f"Plumbline contract audit -- {ROOT}")
     print(f"Skills: {len(skills)} | Agents: {len(agents)}"
-          + (" | terms/ slices regenerated" if write_terms else "") + "\n")
+          + (" | slices regenerated" if write_terms else "") + "\n")
 
     if not findings:
         print("OK - clean: skills and agents conform to the contract.")

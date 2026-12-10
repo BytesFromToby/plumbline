@@ -7,7 +7,7 @@ specific to a mid-slice check.
 ## Read-set — deliberately narrow
 
 - The **blueprint part file holding slice N** (or the single blueprint file), and
-- `CLAUDE.md` — the test command and run/demo command.
+- the project contract — the test command and run/demo command.
 
 **Do not read the spec.** Mid-slice verifies the *slice's own claim* — its Scope line and step
 Done-Whens — not the feature's acceptance criteria; spec judgment belongs to the final sign-off,
